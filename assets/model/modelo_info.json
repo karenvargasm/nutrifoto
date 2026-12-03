@@ -1,0 +1,28 @@
+{
+  "generado": "2026-12-02T21:18:34",
+  "entrada": [
+    1,
+    224,
+    224,
+    3
+  ],
+  "tipo_entrada": "float32",
+  "normalizacion": "ninguna: enviar píxeles RGB 0-255 (el modelo normaliza adentro)",
+  "salida": "softmax de 7 clases, en el orden de labels.txt",
+  "precision_test_top1": 0.7917,
+  "precision_test_top3": 0.8958,
+  "fotos": {
+    "train": 219,
+    "val": 48,
+    "test": 48
+  },
+  "clases": [
+    "saltena",
+    "silpancho",
+    "pique_macho",
+    "majadito",
+    "anticucho",
+    "charquekan",
+    "ensalada"
+  ]
+}

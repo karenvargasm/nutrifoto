@@ -1,0 +1,45 @@
+name: nutrifoto
+description: "NutriFoto - Reconocedor de alimentos y calorías (prototipo, Programación Móvil)"
+publish_to: 'none'
+version: 0.2.0+2
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  get: ^4.6.6                 # GetX: estado, rutas e inyección de dependencias
+  sqflite: any                # SQLite en Android / iOS
+  sqflite_common_ffi: any     # SQLite en Windows / Linux / macOS
+  path: any
+  image_picker: any           # cámara / galería / elegir archivo
+  intl: any                   # fechas en español
+  tflite_flutter: ^0.12.1
+  image: ^4.13.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/model/
+    - assets/dataset/
+    - assets/dataset/saltena/
+    - assets/dataset/tucumana/
+    - assets/dataset/silpancho/
+    - assets/dataset/pique_macho/
+    - assets/dataset/sopa_mani/
+    - assets/dataset/chairo/
+    - assets/dataset/fricase/
+    - assets/dataset/majadito/
+    - assets/dataset/sajta/
+    - assets/dataset/anticucho/
+    - assets/dataset/charquekan/
+    - assets/dataset/papa_rellena/
+    - assets/dataset/api_pastel/
+    - assets/dataset/pollo_broaster/
+    - assets/dataset/ensalada/

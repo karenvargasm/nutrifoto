@@ -1,0 +1,21 @@
+NutriFoto - prueba (2026-12-02 21:18)
+Precisión top-1: 79.2% | top-3: 89.6% | 48 fotos de prueba, 7 clases
+
+clase            precision  recall  fotos
+saltena              92.9%  100.0%     13
+silpancho            70.0%  100.0%      7
+pique_macho          75.0%   60.0%      5
+majadito             87.5%   77.8%      9
+anticucho            75.0%   75.0%      4
+charquekan           75.0%   50.0%      6
+ensalada             50.0%   50.0%      4
+
+Matriz de confusión (fila = real, columna = predicha):
+                   0   1   2   3   4   5   6
+ 0 saltena        13   0   0   0   0   0   0
+ 1 silpancho       0   7   0   0   0   0   0
+ 2 pique_macho     0   0   3   0   0   0   2
+ 3 majadito        0   1   0   7   0   1   0
+ 4 anticucho       0   1   0   0   3   0   0
+ 5 charquekan      0   1   0   1   1   3   0
+ 6 ensalada        1   0   1   0   0   0   2
