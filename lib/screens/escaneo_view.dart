@@ -16,59 +16,76 @@ class EscaneoView extends GetView<EscaneoController> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Analizar comida')),
-      body: Obx(() {
-        if (controller.rutaFoto.value == null) return _elegirOrigen();
-        return ListView(
-          padding: const EdgeInsets.all(20),
-          children: [
-            controller.modeloDisponible ? _avisoModelo() : _avisoSinModelo(),
-            // La foto se ve COMPLETA (contain), sin recortes; tocándola se amplía.
-            GestureDetector(
-              onTap: () => _verFotoCompleta(controller.rutaFoto.value!),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(24),
-                child: Container(
-                  height: 300,
-                  width: double.infinity,
-                  color: Colors.black,
-                  child: _imagen(controller.rutaFoto.value!, BoxFit.contain),
-                ),
-              ),
-            ),
-            const Padding(
-              padding: EdgeInsets.only(top: 4),
-              child: Text('Toca la foto para verla en grande',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 11, color: Colors.black54)),
-            ),
-            TextButton.icon(
-              onPressed: controller.otraFoto,
-              icon: const Icon(Icons.refresh),
-              label: const Text('Probar con otra foto'),
-            ),
-            const SizedBox(height: 16),
-            if (controller.analizando.value)
-              const Center(
-                  child: Padding(
-                      padding: EdgeInsets.all(24),
-                      child: CircularProgressIndicator()))
-            else ...[
-              _opciones(),
-              const SizedBox(height: 16),
-              if (controller.platoElegido.value != null)
-                _detalle(controller.platoElegido.value!),
-              const SizedBox(height: 16),
-              _consejo(),
-              const SizedBox(height: 24),
-              FilledButton(
-                  onPressed: controller.guardar,
-                  child: const Text('Guardar en mi día')),
-            ],
-          ],
-        );
-      }),
+      body: Obx(() => AnimatedSwitcher(
+            duration: const Duration(milliseconds: 260),
+            child: controller.rutaFoto.value == null
+                ? _elegirOrigen(context)
+                : _resultado(context, controller.rutaFoto.value!),
+          )),
     );
   }
+
+  Widget _resultado(BuildContext context, String ruta) => ListView(
+        key: ValueKey(ruta),
+        padding: const EdgeInsets.all(20),
+        children: [
+          controller.modeloDisponible
+              ? _avisoModelo(context)
+              : _avisoSinModelo(context),
+          GestureDetector(
+            onTap: () => _verFotoCompleta(ruta),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(24),
+              child: Container(
+                height: 300,
+                width: double.infinity,
+                color: Colors.black,
+                child: _imagen(ruta, BoxFit.contain),
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Text(
+              'Toca la foto para verla en grande',
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+          ),
+          Align(
+            alignment: Alignment.centerRight,
+            child: TextButton.icon(
+              onPressed: controller.otraFoto,
+              icon: const Icon(Icons.refresh_rounded),
+              label: const Text('Cambiar foto'),
+            ),
+          ),
+          const SizedBox(height: 8),
+          if (controller.analizando.value)
+            const Center(
+              child: Padding(
+                padding: EdgeInsets.all(24),
+                child: CircularProgressIndicator(),
+              ),
+            )
+          else ...[
+            _opciones(),
+            const SizedBox(height: 16),
+            if (controller.platoElegido.value != null)
+              _detalle(controller.platoElegido.value!),
+            const SizedBox(height: 16),
+            _consejo(context),
+            const SizedBox(height: 24),
+            FilledButton.icon(
+              onPressed: controller.platoElegido.value == null
+                  ? null
+                  : controller.guardar,
+              icon: const Icon(Icons.bookmark_add_outlined),
+              label: const Text('Guardar en mi día'),
+            ),
+          ],
+        ],
+      );
 
   /// Muestra la foto según de dónde venga: dataset (asset), web o archivo.
   Widget _imagen(String ruta, BoxFit ajuste) {
@@ -102,22 +119,42 @@ class EscaneoView extends GetView<EscaneoController> {
     );
   }
 
-  Widget _elegirOrigen() => Center(
+  Widget _elegirOrigen(BuildContext context) {
+    final colores = Theme.of(context).colorScheme;
+    return Center(
+        key: const ValueKey('elegir-origen'),
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(32),
+          padding: const EdgeInsets.all(24),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            const Icon(Icons.restaurant_menu_rounded,
-                size: 72, color: AppColors.verdeOscuro),
-            const SizedBox(height: 16),
-            const Text(
-                'Toma una foto de tu plato desde arriba y con buena luz.',
+            Container(
+              width: 112,
+              height: 112,
+              decoration: BoxDecoration(
+                color: colores.primaryContainer,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(Icons.restaurant_rounded,
+                  size: 56, color: colores.primary),
+            ),
+            const SizedBox(height: 20),
+            Text('¿Qué hay en tu plato?',
+                style: Theme.of(context)
+                    .textTheme
+                    .headlineSmall
+                    ?.copyWith(fontWeight: FontWeight.w800),
                 textAlign: TextAlign.center),
+            const SizedBox(height: 8),
+            Text(
+              'Toma una foto o elige una de tu galería. La analizaremos en el dispositivo.',
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
             const SizedBox(height: 24),
             if (controller.puedeUsarCamara) ...[
               FilledButton.icon(
                 onPressed: () => controller.tomarFoto(ImageSource.camera),
-                icon: const Icon(Icons.photo_camera),
-                label: const Text('Abrir cámara'),
+                icon: const Icon(Icons.photo_camera_rounded),
+                label: const Text('Tomar una foto'),
               ),
               const SizedBox(height: 8),
             ],
@@ -125,7 +162,7 @@ class EscaneoView extends GetView<EscaneoController> {
               onPressed: () => controller.tomarFoto(ImageSource.gallery),
               icon: const Icon(Icons.photo_library_outlined),
               label: Text(controller.puedeUsarCamara
-                  ? 'Elegir de la galería'
+                  ? 'Subir desde la galería'
                   : 'Elegir una imagen'),
             ),
             const SizedBox(height: 8),
@@ -135,8 +172,8 @@ class EscaneoView extends GetView<EscaneoController> {
               label: const Text('Probar con una foto del dataset'),
             ),
           ]),
-        ),
-      );
+        ));
+  }
 
   Future<void> _elegirDelDataset() async {
     final fotos = await controller.fotosDelDataset();
@@ -151,7 +188,6 @@ class EscaneoView extends GetView<EscaneoController> {
         height: 460,
         padding: const EdgeInsets.all(16),
         decoration: const BoxDecoration(
-          color: Colors.white,
           borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
         ),
         child: Column(children: [
@@ -182,28 +218,32 @@ class EscaneoView extends GetView<EscaneoController> {
   }
 
   /// El modelo no cargó: se avisa y no se muestran resultados inventados.
-  Widget _avisoSinModelo() => Container(
+  Widget _avisoSinModelo(BuildContext context) => Container(
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
-            color: Colors.red.shade50,
+            color: Theme.of(context).colorScheme.errorContainer,
             borderRadius: BorderRadius.circular(12)),
         child: Text(
             'El modelo de reconocimiento no está disponible.\n${controller.errorModelo ?? ''}',
-            style: const TextStyle(fontSize: 12)),
+            style: TextStyle(
+                fontSize: 12,
+                color: Theme.of(context).colorScheme.onErrorContainer)),
       );
 
   /// El modelo real solo conoce los platos con los que fue entrenado.
-  Widget _avisoModelo() => Container(
+  Widget _avisoModelo(BuildContext context) => Container(
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
-            color: AppColors.verdeMenta,
+            color: Theme.of(context).colorScheme.secondaryContainer,
             borderRadius: BorderRadius.circular(12)),
         child: Text(
             'Modelo MobileNetV2 en el dispositivo · reconoce ${controller.clasesModelo.length} platos: '
             '${controller.clasesModelo.join(', ')}.',
-            style: const TextStyle(fontSize: 12)),
+            style: TextStyle(
+                fontSize: 12,
+                color: Theme.of(context).colorScheme.onSecondaryContainer)),
       );
 
   /// Top 3 del clasificador; el usuario puede corregir.
@@ -272,18 +312,19 @@ class EscaneoView extends GetView<EscaneoController> {
         label: Text('$nombre ${(g * controller.porciones.value).round()} g'),
       );
 
-  Widget _consejo() => Container(
+  Widget _consejo(BuildContext context) => Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          gradient:
-              const LinearGradient(colors: [AppColors.lima, Colors.white]),
+          color: Theme.of(context).colorScheme.secondaryContainer,
           borderRadius: BorderRadius.circular(20),
         ),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const Row(children: [
-            Icon(Icons.auto_awesome, color: AppColors.verdeOscuro, size: 18),
+          Row(children: [
+            Icon(Icons.auto_awesome,
+                color: Theme.of(context).colorScheme.primary, size: 18),
             SizedBox(width: 6),
-            Text('Consejo IA', style: TextStyle(fontWeight: FontWeight.w600)),
+            Text('Consejo nutricional',
+                style: TextStyle(fontWeight: FontWeight.w600)),
           ]),
           const SizedBox(height: 8),
           Text(controller.consejo.value.isEmpty

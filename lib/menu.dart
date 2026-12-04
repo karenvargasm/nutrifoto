@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nutrifoto/controladores/menu_principal_controller.dart';
-import 'package:nutrifoto/fondos_pantalla/tema.dart';
 import 'package:nutrifoto/screens/catalogo_view.dart';
 import 'package:nutrifoto/screens/historial_view.dart';
 import 'package:nutrifoto/screens/home_view.dart';
@@ -24,8 +23,7 @@ class MenuPrincipal extends GetView<MenuPrincipalController> {
           bottomNavigationBar: NavigationBar(
             selectedIndex: controller.indice.value,
             onDestinationSelected: controller.cambiar,
-            indicatorColor: AppColors.verdeMenta,
-            backgroundColor: Colors.white,
+            indicatorColor: Theme.of(context).colorScheme.primaryContainer,
             destinations: const [
               NavigationDestination(
                   icon: Icon(Icons.home_outlined),

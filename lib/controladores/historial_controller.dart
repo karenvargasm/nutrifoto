@@ -1,13 +1,14 @@
 import 'package:get/get.dart';
 
+import 'package:nutrifoto/controladores/sesion_controller.dart';
 import 'package:nutrifoto/modelos/registro_comida.dart';
 import 'package:nutrifoto/helpers_db/registro_repository.dart';
-import 'package:nutrifoto/helpers_db/usuario_repository.dart';
 import 'package:nutrifoto/utilidades/asistente_nutricional_service.dart';
+import 'package:nutrifoto/utilidades/rutas.dart';
 
 class HistorialController extends GetxController {
   final _registros = Get.find<RegistroRepository>();
-  final _usuarios = Get.find<UsuarioRepository>();
+  final _sesion = Get.find<SesionController>();
   final _asistente = Get.find<AsistenteNutricionalService>();
 
   final registros = <RegistroComida>[].obs;
@@ -22,12 +23,21 @@ class HistorialController extends GetxController {
   }
 
   Future<void> cargar() async {
+    final usuario = _sesion.perfil.value;
+    if (usuario?.id == null) {
+      Get.offAllNamed(Routes.login);
+      return;
+    }
     final hoy = DateTime.now();
     final inicio = DateTime(hoy.year, hoy.month, hoy.day)
         .subtract(const Duration(days: 6));
     final fin =
         DateTime(hoy.year, hoy.month, hoy.day).add(const Duration(days: 1));
-    final lista = await _registros.entreFechas(inicio, fin);
+    final lista = await _registros.entreFechas(
+      inicio,
+      fin,
+      usuarioId: usuario!.id!,
+    );
     registros.assignAll(lista);
 
     final mapa = <DateTime, int>{
@@ -39,10 +49,7 @@ class HistorialController extends GetxController {
     }
     kcalPorDia.assignAll(mapa);
 
-    final usuario = await _usuarios.obtenerActual();
-    if (usuario != null) {
-      meta.value = usuario.metaKcal;
-      resumen.value = _asistente.resumenSemanal(lista, usuario);
-    }
+    meta.value = usuario.metaKcal;
+    resumen.value = _asistente.resumenSemanal(lista, usuario);
   }
 }

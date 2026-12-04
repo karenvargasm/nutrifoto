@@ -11,8 +11,10 @@ import 'package:nutrifoto/utilidades/paginas.dart';
 import 'package:nutrifoto/utilidades/rutas.dart';
 import 'package:nutrifoto/fondos_pantalla/tema.dart';
 import 'package:nutrifoto/helpers_db/database_helper.dart';
+import 'package:nutrifoto/helpers_db/preferencias_repository.dart';
 import 'package:nutrifoto/helpers_db/usuario_repository.dart';
 import 'package:nutrifoto/utilidades/clasificador_service.dart';
+import 'package:nutrifoto/controladores/tema_controller.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -34,8 +36,12 @@ Future<void> main() async {
   // Abre (o crea) la BD local y carga los platos base la primera vez.
   await DatabaseHelper.instance.database;
 
-  // Si ya hay perfil, entra directo al inicio; si no, al onboarding.
-  final hayUsuario = await UsuarioRepository().obtenerActual() != null;
+  final preferencias = PreferenciasRepository();
+  final temaInicial = await preferencias.obtenerTema();
+  Get.put(TemaController(preferencias, temaInicial), permanent: true);
+
+  // Los perfiles existentes siempre pasan por el selector local de persona.
+  final perfiles = await UsuarioRepository().todos();
 
   // Carga el modelo TFLite (si falla, la pantalla de análisis muestra el error).
   final clasificador = await ClasificadorService.crear();
@@ -44,7 +50,7 @@ Future<void> main() async {
       : 'NutriFoto: modelo TFLite cargado (${clasificador.clases.length} clases)');
 
   runApp(NutriFotoApp(
-      rutaInicial: hayUsuario ? Routes.menu : Routes.onboarding,
+      rutaInicial: perfiles.isEmpty ? Routes.onboarding : Routes.login,
       clasificador: clasificador));
 }
 
@@ -91,14 +97,19 @@ class NutriFotoApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetMaterialApp(
-      title: 'NutriFoto',
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.claro,
-      initialBinding: InitialBinding(clasificador),
-      initialRoute: rutaInicial,
-      getPages: AppPages.pages,
-      locale: const Locale('es'),
+    final tema = Get.find<TemaController>();
+    return Obx(
+      () => GetMaterialApp(
+        title: 'NutriFoto',
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.claro,
+        darkTheme: AppTheme.oscuro,
+        themeMode: tema.modo.value,
+        initialBinding: InitialBinding(clasificador),
+        initialRoute: rutaInicial,
+        getPages: AppPages.pages,
+        locale: const Locale('es'),
+      ),
     );
   }
 }

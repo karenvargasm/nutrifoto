@@ -3,14 +3,13 @@ import 'package:sqflite/sqflite.dart';
 
 import 'package:nutrifoto/helpers_db/seed_platos.dart';
 
-/// Base de datos local (SQLite). 4 tablas:
-///   usuario, plato, registro_comida, resumen_semanal
+/// Base de datos local (SQLite) para perfiles, platos, comidas y preferencias.
 class DatabaseHelper {
   DatabaseHelper._();
   static final DatabaseHelper instance = DatabaseHelper._();
 
   static const _nombreBd = 'nutrifoto.db';
-  static const _version = 1;
+  static const _version = 2;
   Database? _db;
 
   Future<Database> get database async {
@@ -25,8 +24,21 @@ class DatabaseHelper {
       version: _version,
       onConfigure: (db) async => db.execute('PRAGMA foreign_keys = ON'),
       onCreate: _crearTablas,
+      onUpgrade: _migrar,
       onOpen: _garantizarPlatosIniciales,
     );
+  }
+
+  Future<void> _migrar(
+      Database db, int versionAnterior, int versionNueva) async {
+    if (versionAnterior < 2) {
+      await db.execute('''
+        CREATE TABLE preferencias_app(
+          clave TEXT PRIMARY KEY,
+          valor TEXT NOT NULL
+        )
+      ''');
+    }
   }
 
   Future<void> _garantizarPlatosIniciales(Database db) async {
@@ -96,6 +108,13 @@ class DatabaseHelper {
         kcal_total     INTEGER NOT NULL,
         texto          TEXT    NOT NULL,
         UNIQUE(usuario_id, semana_inicio)
+      )
+    ''');
+
+    await db.execute('''
+      CREATE TABLE preferencias_app(
+        clave TEXT PRIMARY KEY,
+        valor TEXT NOT NULL
       )
     ''');
 

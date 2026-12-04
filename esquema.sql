@@ -48,4 +48,9 @@ CREATE TABLE resumen_semanal(
         UNIQUE(usuario_id, semana_inicio)
       );
 
+CREATE TABLE preferencias_app(
+        clave TEXT PRIMARY KEY,
+        valor TEXT NOT NULL
+      );
+
 CREATE INDEX idx_registro_fecha ON registro_comida(fecha_hora);

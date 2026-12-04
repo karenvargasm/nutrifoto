@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 
 import 'package:nutrifoto/helpers_db/plato_repository.dart';
+import 'package:nutrifoto/controladores/sesion_controller.dart';
 import 'package:nutrifoto/helpers_db/registro_repository.dart';
 import 'package:nutrifoto/helpers_db/usuario_repository.dart';
 import 'package:nutrifoto/utilidades/asistente_nutricional_service.dart';
@@ -16,6 +17,7 @@ class InitialBinding extends Bindings {
 
   @override
   void dependencies() {
+    Get.put(SesionController(), permanent: true);
     Get.put(UsuarioRepository(), permanent: true);
     Get.put(PlatoRepository(), permanent: true);
     Get.put(RegistroRepository(), permanent: true);

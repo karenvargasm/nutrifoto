@@ -6,9 +6,9 @@ import 'package:image_picker/image_picker.dart';
 
 import 'package:nutrifoto/modelos/plato.dart';
 import 'package:nutrifoto/modelos/registro_comida.dart';
+import 'package:nutrifoto/controladores/sesion_controller.dart';
 import 'package:nutrifoto/helpers_db/plato_repository.dart';
 import 'package:nutrifoto/helpers_db/registro_repository.dart';
-import 'package:nutrifoto/helpers_db/usuario_repository.dart';
 import 'package:nutrifoto/utilidades/asistente_nutricional_service.dart';
 import 'package:nutrifoto/utilidades/clasificador_service.dart';
 import 'package:nutrifoto/utilidades/dataset_assets.dart';
@@ -19,7 +19,7 @@ class EscaneoController extends GetxController {
   final _asistente = Get.find<AsistenteNutricionalService>();
   final _platos = Get.find<PlatoRepository>();
   final _registros = Get.find<RegistroRepository>();
-  final _usuarios = Get.find<UsuarioRepository>();
+  final _sesion = Get.find<SesionController>();
   final _picker = ImagePicker();
 
   final rutaFoto = RxnString();
@@ -30,6 +30,8 @@ class EscaneoController extends GetxController {
   final porciones = 1.0.obs;
   final tipoComida = 'almuerzo'.obs;
   final consejo = ''.obs;
+
+  int _versionConsejo = 0;
 
   bool get modeloDisponible => _clasificador.disponible;
   String? get errorModelo => _clasificador.error;
@@ -78,6 +80,7 @@ class EscaneoController extends GetxController {
   }
 
   void otraFoto() {
+    _versionConsejo++;
     rutaFoto.value = null;
     predicciones.clear();
     platoElegido.value = null;
@@ -118,29 +121,41 @@ class EscaneoController extends GetxController {
 
   Future<void> cambiarPorciones(double valor) async {
     porciones.value = valor;
+    await _generarConsejo();
   }
 
-  // 3) IA generativa: explicación y consejo sobre el plato YA clasificado.
+  // 3) Consejo local sobre el plato clasificado y las porciones elegidas.
   Future<void> _generarConsejo() async {
-    final usuario = await _usuarios.obtenerActual();
+    final version = ++_versionConsejo;
+    final usuario = _sesion.perfil.value;
     final plato = platoElegido.value;
-    if (usuario == null || plato == null) return;
-    final hoy = await _registros.delDia(DateTime.now());
-    consejo.value = await _asistente.generarConsejo(
+    if (usuario?.id == null || plato == null) return;
+    final porcionesElegidas = porciones.value;
+    final hoy = await _registros.delDia(
+      DateTime.now(),
+      usuarioId: usuario!.id!,
+    );
+    final texto = await _asistente.generarConsejo(
       plato: plato,
       confianza: confianzaElegida.value,
       usuario: usuario,
       kcalConsumidasHoy: hoy.fold(0, (s, r) => s + r.kcalTotal),
+      porciones: porcionesElegidas,
     );
+    if (version == _versionConsejo &&
+        platoElegido.value?.id == plato.id &&
+        porciones.value == porcionesElegidas) {
+      consejo.value = texto;
+    }
   }
 
   // 4) Guardar en el historial.
   Future<void> guardar() async {
-    final usuario = await _usuarios.obtenerActual();
+    final usuario = _sesion.perfil.value;
     final plato = platoElegido.value;
-    if (usuario == null || plato == null) return;
+    if (usuario?.id == null || plato == null) return;
     await _registros.insertar(RegistroComida(
-      usuarioId: usuario.id!,
+      usuarioId: usuario!.id!,
       platoId: plato.id!,
       fechaHora: DateTime.now(),
       tipoComida: tipoComida.value,

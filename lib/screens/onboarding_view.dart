@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import 'package:nutrifoto/fondos_pantalla/tema.dart';
 import 'package:nutrifoto/controladores/onboarding_controller.dart';
 
 class OnboardingView extends GetView<OnboardingController> {
@@ -10,7 +9,7 @@ class OnboardingView extends GetView<OnboardingController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.verdeMenta,
+      appBar: AppBar(title: const Text('Crear perfil')),
       body: SafeArea(
         child: Form(
           key: controller.formKey,
@@ -18,17 +17,17 @@ class OnboardingView extends GetView<OnboardingController> {
             padding: const EdgeInsets.all(24),
             children: [
               const SizedBox(height: 16),
-              const Icon(Icons.camera_alt_rounded,
-                  size: 56, color: AppColors.verdeOscuro),
+              Icon(Icons.camera_alt_rounded,
+                  size: 56, color: Theme.of(context).colorScheme.primary),
               const SizedBox(height: 16),
-              Text('Toma una foto,\nconoce tu plato',
+              Text('Tu perfil,\ntu experiencia',
                   style: Theme.of(context)
                       .textTheme
                       .headlineMedium
                       ?.copyWith(fontWeight: FontWeight.w700)),
               const SizedBox(height: 8),
               const Text(
-                  'Cuéntanos un poco de ti para personalizar los consejos.'),
+                  'Cuéntanos un poco de ti para personalizar tus metas y consejos.'),
               const SizedBox(height: 24),
               _campo(controller.nombreCtrl, 'Nombre',
                   validator: (v) => (v == null || v.trim().isEmpty)
@@ -86,7 +85,7 @@ class OnboardingView extends GetView<OnboardingController> {
                   )),
               const SizedBox(height: 12),
               const Text(
-                'App informativa: no reemplaza a un nutricionista.',
+                'Tus registros se guardan en este dispositivo. La guía no reemplaza a un nutricionista.',
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 12),
               ),
@@ -109,11 +108,6 @@ class OnboardingView extends GetView<OnboardingController> {
             : TextInputType.name,
         decoration: InputDecoration(
           labelText: label,
-          filled: true,
-          fillColor: Colors.white,
-          border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(16),
-              borderSide: BorderSide.none),
         ),
       ),
     );

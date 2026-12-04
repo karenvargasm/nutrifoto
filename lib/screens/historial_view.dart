@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
-import 'package:nutrifoto/fondos_pantalla/tema.dart';
 import 'package:nutrifoto/controladores/historial_controller.dart';
 
 class HistorialView extends GetView<HistorialController> {
@@ -15,12 +14,12 @@ class HistorialView extends GetView<HistorialController> {
       body: Obx(() => ListView(
             padding: const EdgeInsets.all(20),
             children: [
-              _grafico(),
+              _grafico(context),
               const SizedBox(height: 16),
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                    color: AppColors.lima,
+                    color: Theme.of(context).colorScheme.primaryContainer,
                     borderRadius: BorderRadius.circular(20)),
                 child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -45,8 +44,9 @@ class HistorialView extends GetView<HistorialController> {
   }
 
   /// Barras simples por día (sin librerías externas).
-  Widget _grafico() {
+  Widget _grafico(BuildContext context) {
     final dias = controller.kcalPorDia.entries.toList();
+    final colores = Theme.of(context).colorScheme;
     final maximo = [controller.meta.value, ...dias.map((e) => e.value)]
         .reduce((a, b) => a > b ? a : b);
     return Card(
@@ -66,7 +66,7 @@ class HistorialView extends GetView<HistorialController> {
                     height: alto,
                     margin: const EdgeInsets.symmetric(horizontal: 6),
                     decoration: BoxDecoration(
-                      color: pasado ? AppColors.alerta : AppColors.verdeOscuro,
+                      color: pasado ? colores.error : colores.primary,
                       borderRadius: BorderRadius.circular(8),
                     ),
                   ),

@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:nutrifoto/utilidades/rutas.dart';
+import 'package:nutrifoto/controladores/sesion_controller.dart';
 import 'package:nutrifoto/modelos/usuario.dart';
 import 'package:nutrifoto/helpers_db/usuario_repository.dart';
 
 class OnboardingController extends GetxController {
   final _repo = Get.find<UsuarioRepository>();
+  final _sesion = Get.find<SesionController>();
 
   final formKey = GlobalKey<FormState>();
   final nombreCtrl = TextEditingController();
@@ -43,23 +45,33 @@ class OnboardingController extends GetxController {
     if (!formKey.currentState!.validate()) return;
     guardando.value = true;
 
-    final edad = int.parse(edadCtrl.text);
-    final peso = double.parse(pesoCtrl.text.replaceAll(',', '.'));
-    final altura = double.parse(alturaCtrl.text.replaceAll(',', '.'));
-
-    await _repo.guardar(Usuario(
-      nombre: nombreCtrl.text.trim(),
-      edad: edad,
-      sexo: sexo.value,
-      pesoKg: peso,
-      alturaCm: altura,
-      condicion: condicion.value,
-      metaKcal: Usuario.estimarMetaKcal(
-          sexo: sexo.value, pesoKg: peso, alturaCm: altura, edad: edad),
-    ));
-
-    guardando.value = false;
-    Get.offAllNamed(Routes.menu);
+    try {
+      final edad = int.parse(edadCtrl.text);
+      final peso = double.parse(pesoCtrl.text.replaceAll(',', '.'));
+      final altura = double.parse(alturaCtrl.text.replaceAll(',', '.'));
+      final usuario = Usuario(
+        nombre: nombreCtrl.text.trim(),
+        edad: edad,
+        sexo: sexo.value,
+        pesoKg: peso,
+        alturaCm: altura,
+        condicion: condicion.value,
+        metaKcal: Usuario.estimarMetaKcal(
+            sexo: sexo.value, pesoKg: peso, alturaCm: altura, edad: edad),
+      );
+      final id = await _repo.guardar(usuario);
+      final guardado = await _repo.porId(id);
+      if (guardado == null) {
+        throw StateError('El perfil no apareció después de guardarlo.');
+      }
+      _sesion.iniciar(guardado);
+      Get.offAllNamed(Routes.menu);
+    } catch (e) {
+      Get.snackbar('No se pudo guardar el perfil', '$e',
+          snackPosition: SnackPosition.BOTTOM);
+    } finally {
+      guardando.value = false;
+    }
   }
 
   @override

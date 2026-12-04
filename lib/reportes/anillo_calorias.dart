@@ -17,6 +17,7 @@ class AnilloCalorias extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final excedido = restantes < 0;
+    final colores = Theme.of(context).colorScheme;
     return SizedBox(
       width: 140,
       height: 140,
@@ -26,8 +27,8 @@ class AnilloCalorias extends StatelessWidget {
             value: progreso,
             strokeWidth: 12,
             strokeCap: StrokeCap.round,
-            backgroundColor: Colors.white,
-            color: excedido ? AppColors.alerta : AppColors.verdeOscuro,
+            backgroundColor: colores.surfaceContainerHighest,
+            color: excedido ? AppColors.alerta : colores.primary,
           ),
         ),
         Column(mainAxisSize: MainAxisSize.min, children: [

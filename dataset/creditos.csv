@@ -24,7 +24,6 @@ dataset/saltena/commons_0032_a08fd3.jpg,saltena,commons,https://commons.wikimedi
 dataset/saltena/commons_0033_818223.jpg,saltena,commons,"https://commons.wikimedia.org/wiki/File:Salte%C3%B1as_en_Urbar%C3%AD_-_Santa_Cruz_de_la_Sierra,_Bolivia.jpg",CC BY-SA 4.0,Ruditaly
 dataset/saltena/commons_0034_c8c413.jpg,saltena,commons,"https://commons.wikimedia.org/wiki/File:Salte%C3%B1as_in_Urbar%C3%AD_-_Santa_Cruz_de_la_Sierra,_Bolivia.jpg",CC BY-SA 4.0,Ruditaly
 dataset/saltena/commons_0035_c703e3.jpg,saltena,commons,https://commons.wikimedia.org/wiki/File:Salte%C3%B1as_platillo_boliviano.jpg,CC BY-SA 4.0,Q'orikenti
-dataset/tucumana/commons_0037_b2af83.jpg,tucumana,commons,https://commons.wikimedia.org/wiki/File:Tucumanas_bolivianas.jpg,CC BY-SA 4.0,Futbolcochabambarojo
 dataset/saltena/commons_0042_be0bf6.jpg,saltena,commons,https://commons.wikimedia.org/wiki/File:Deliciosa_salte%C3%B1a_doradita_bolviana.jpg,CC BY-SA 4.0,Kataleya Torrsh
 dataset/saltena/commons_0046_d7551c.jpg,saltena,commons,https://commons.wikimedia.org/wiki/File:Las_Salte%C3%B1as.jpg,CC BY-SA 4.0,Saray Vargas 1312
 dataset/saltena/commons_0049_121c73.jpg,saltena,commons,https://commons.wikimedia.org/wiki/File:Salte%C3%B1a_con_flores.jpg,CC BY-SA 4.0,Carlillasa
@@ -350,23 +349,11 @@ dataset/papa_rellena/commons_0006_f9f690.jpg,papa_rellena,commons,https://common
 dataset/papa_rellena/commons_0007_10e19a.jpg,papa_rellena,commons,https://commons.wikimedia.org/wiki/File:2030-03-14_Papas_rellenas_(03).jpg,CC BY-SA 4.0,MiguelAlanCS
 dataset/papa_rellena/commons_0008_2ff41e.jpg,papa_rellena,commons,https://commons.wikimedia.org/wiki/File:2040-04-14_Papas_rellenas_(04).jpg,CC BY-SA 4.0,MiguelAlanCS
 dataset/papa_rellena/commons_0009_c591aa.jpg,papa_rellena,commons,https://commons.wikimedia.org/wiki/File:Papas_rellenas_Per%C3%BA.jpg,CC BY-SA 4.0,Miguel Alan Córdova Silva
-dataset/api_pastel/commons_0000_25b8d2.jpg,api_pastel,commons,https://commons.wikimedia.org/wiki/File:Api_con_bu%C3%B1uelos.jpg,CC BY-SA 4.0,Jhumeluvi
-dataset/api_pastel/commons_0001_f77400.jpg,api_pastel,commons,"https://commons.wikimedia.org/wiki/File:Api_con_cachangas,_Per%C3%BA.webp",CC BY-SA 4.0,https://www.kahloseyes.com/single-post/cachangas-con-api-a-simple-and-super-satisfying-breakfast
 dataset/api_pastel/commons_0002_7eefad.jpg,api_pastel,commons,https://commons.wikimedia.org/wiki/File:Api_con_pastel_orure%C3%B1o.jpg,CC BY-SA 4.0,Q'orikenti
-dataset/api_pastel/commons_0003_faffcb.jpg,api_pastel,commons,https://commons.wikimedia.org/wiki/File:Api_de_ma%C3%ADz_morado.jpg,CC BY-SA 4.0,Patito silvestre
-dataset/api_pastel/commons_0004_d1a1c4.jpg,api_pastel,commons,https://commons.wikimedia.org/wiki/File:Api_mixto.jpg,CC BY-SA 4.0,Patito silvestre
-dataset/api_pastel/commons_0005_16ffdb.jpg,api_pastel,commons,https://commons.wikimedia.org/wiki/File:Api_morado.jpg,CC BY-SA 4.0,Gabby Notta
-dataset/api_pastel/commons_0006_2c6ae7.jpg,api_pastel,commons,https://commons.wikimedia.org/wiki/File:Api_y_Tojori.jpg,CC BY-SA 4.0,Q'orikenti
-dataset/api_pastel/commons_0007_15b8ed.jpg,api_pastel,commons,https://commons.wikimedia.org/wiki/File:Api_y_bu%C3%B1uelos.jpg,CC BY-SA 4.0,Jhumeluvi
-dataset/api_pastel/commons_0008_57b115.jpg,api_pastel,commons,"https://commons.wikimedia.org/wiki/File:Home_made_api_morado,_La_Paz.jpg",CC BY 4.0,Adamboluu
-dataset/pollo_broaster/commons_0003_42d9db.jpg,pollo_broaster,commons,https://commons.wikimedia.org/wiki/File:A_Fried_Chicken_wings_and_Fried_Octopus_Circles_and_Fried_French_Fries_and_Fried_Shrimps_with_Mushroom_Toasts_from_Pizza_Hut_Shenzhen.jpg,CC BY-SA 4.0,Peachyeung316
-dataset/pollo_broaster/commons_0004_317d8e.jpg,pollo_broaster,commons,"https://commons.wikimedia.org/wiki/File:Boneless_Fried_Chicken_and_French_Fries,_Nov_2025.jpg",CC BY-SA 4.0,Ralff Nestor Nacor
 dataset/pollo_broaster/commons_0005_bd4f21.jpg,pollo_broaster,commons,"https://commons.wikimedia.org/wiki/File:French_fries_and_fried_chicken_wings,_Everything_with_Fries,_Holland_Village,_Singapore_-_20121021.jpg",CC BY-SA 4.0,Jacklee
 dataset/pollo_broaster/commons_0006_58694b.jpg,pollo_broaster,commons,"https://commons.wikimedia.org/wiki/File:Fried_chicken_and_french_fries_-_Cambridge,_MA.jpg",CC0,Daderot
 dataset/pollo_broaster/commons_0007_869e11.jpg,pollo_broaster,commons,"https://commons.wikimedia.org/wiki/File:Fried_chicken_and_french_fries_-_Summer_Shack_-_Cambridge,_MA.jpg",CC0,Daderot
 dataset/pollo_broaster/commons_0008_891a02.jpg,pollo_broaster,commons,https://commons.wikimedia.org/wiki/File:Fried_chicken_served_at_a_restaurant_with_french_fries.jpg,CC0,Tomwsulcer
-dataset/pollo_broaster/commons_0015_ae93f2.jpg,pollo_broaster,commons,https://commons.wikimedia.org/wiki/File:Korean_fried_chicken_240206.jpg,CC0,Startandstar
-dataset/pollo_broaster/commons_0022_bed4d0.jpg,pollo_broaster,commons,https://commons.wikimedia.org/wiki/File:Yangnyeom_Chicken_Korean_fried_chicken.jpg,CC0,Startandstar
 dataset/ensalada/commons_0000_60b30d.jpg,ensalada,commons,https://commons.wikimedia.org/wiki/File:Avocado-pecan_salad.jpg,CC BY-SA 4.0,FranHogan
 dataset/ensalada/commons_0001_ed198b.jpg,ensalada,commons,https://commons.wikimedia.org/wiki/File:Ensalada_de_repollo_y_tomate_en_un_bol_de_vidrio_con_cubiertos.jpg,CC BY-SA 3.0,Horacio Cambeiro
 dataset/ensalada/commons_0002_e80524.jpg,ensalada,commons,https://commons.wikimedia.org/wiki/File:Ensalada_mixta.jpg,CC0,Makoki20
@@ -394,3 +381,14 @@ dataset/ensalada/commons_0034_150b5c.jpg,ensalada,commons,https://commons.wikime
 dataset/ensalada/commons_0035_492a7d.jpg,ensalada,commons,https://commons.wikimedia.org/wiki/File:Salads_of_Turkey.jpg,CC BY-SA 4.0,E4024
 dataset/anticucho/commons_0026_a1a1bc.jpg,anticucho,commons,https://commons.wikimedia.org/wiki/File:Anticuchos_y_mollejitas.jpg,CC BY 2.0,Jorge Gobbi
 dataset/papa_rellena/commons_0007_c1d514.jpg,papa_rellena,commons,https://commons.wikimedia.org/wiki/File:Papa_rellena_Queirolo.jpg,CC BY 2.0,"Jorge Gobbi from Buenos Aires, Argentina"
+dataset/papa_rellena/commons_0008_8bfe8d.jpg,papa_rellena,commons,https://commons.wikimedia.org/wiki/File:Papa_rellena_de_Puerto_Rico.jpg,CC BY-SA 2.0,Jason Lam
+dataset/api_pastel/commons_0009_76e838.jpg,api_pastel,commons,https://commons.wikimedia.org/wiki/File:Api_con_pastel.jpg,CC BY-SA 4.0,Caleidoscopic
+dataset/chairo/commons_0038_36f617.jpg,chairo,commons,https://commons.wikimedia.org/wiki/File:Chairo.jpg,CC BY-SA 4.0,Eliseo Mamani Tumiri
+dataset/papa_rellena/commons_0010_b9bc72.jpg,papa_rellena,commons,https://commons.wikimedia.org/wiki/File:Peru_PapasRellenas2.jpg,CC BY-SA 3.0,Håkan Svensson (Xauxa)
+dataset/pollo_broaster/commons_0009_b0541d.jpg,pollo_broaster,flickr,https://www.flickr.com/photos/7475921@N05/4298760128,CC BY-SA 2.0,chucka_nc
+dataset/pollo_broaster/commons_0010_d2c8d2.jpg,pollo_broaster,commons,https://commons.wikimedia.org/wiki/File:Broasted_Chicken_and_Rice%2C.jpg,CC0 1.0,The Bangsawan
+dataset/pollo_broaster/commons_0011_e56c9b.jpg,pollo_broaster,commons,https://commons.wikimedia.org/wiki/File:Broasted-chicken-01.jpg,CC BY-SA 2.0,Jason Lam
+dataset/pollo_broaster/commons_0012_4b6380.jpg,pollo_broaster,flickr,https://www.flickr.com/photos/28874293@N07/5220753276,CC BY 2.0,Jacobs - Creative Bees
+dataset/pollo_broaster/commons_0013_581a57.jpg,pollo_broaster,commons,https://commons.wikimedia.org/wiki/File:Al_Baik_broast_chicken_meal.jpg,CC BY 2.0,Efren Rodriguez
+dataset/papa_rellena/flickr_0010_63a29d.jpg,papa_rellena,flickr,https://www.flickr.com/photos/41488773@N00/5514548018,CC BY 2.0,robertluna3
+dataset/papa_rellena/flickr_0011_6d5e09.jpg,papa_rellena,flickr,https://www.flickr.com/photos/44124390755@N01/1969886869,CC BY-SA 2.0,anarchivist

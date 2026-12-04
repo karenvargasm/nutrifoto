@@ -60,8 +60,8 @@ CLASES = {
     'anticucho': (['anticucho', 'anticuchos'], ['anticuchos bolivianos comida', 'anticucho con papa y maní']),
     'charquekan': (['charquekan', 'charque Bolivia plato'], ['charquekan orureño plato', 'charquekan comida boliviana']),
     'papa_rellena': (['papa rellena', 'papas rellenas'], ['papa rellena boliviana comida', 'papas rellenas fritas plato']),
-    'api_pastel': (['api morado', 'api con pastel'], ['api con pastel desayuno boliviano', 'api morado con pastel comida']),
-    'pollo_broaster': (['pollo frito con papas', 'fried chicken french fries'], ['pollo broaster con papas plato', 'pollo frito broaster comida']),
+    'api_pastel': (['api con pastel', 'api con pastel orureño'], ['api con pastel desayuno boliviano', 'api morado con pastel comida']),
+    'pollo_broaster': (['pollo broaster Bolivia', 'pollo broaster con papas'], ['pollo broaster boliviano plato', 'pollo broaster con papas']),
     'ensalada': (['ensalada mixta', 'mixed salad plate'], ['ensalada mixta plato', 'ensalada de lechuga y tomate plato']),
 }
 
@@ -74,14 +74,14 @@ TITULO = {
     'pique_macho': r'pique',
     'sopa_mani': r'(sopa|soup|cazuela).*(mani|peanut)|(mani|peanut).*(sopa|soup)|sopademani',
     'chairo': r'chairo',
-    'fricase': r'fricas',
+    'fricase': r'fricase\b',
     'majadito': r'majadito',
     'sajta': r'sajta',
     'anticucho': r'anticucho',
     'charquekan': r'charque|charqui',
     'papa_rellena': r'papas? rellenas?',
-    'api_pastel': r'\bapi\b',
-    'pollo_broaster': r'broaster|(pollo|chicken).*(frit|fried)|(frit|fried).*(pollo|chicken)',
+    'api_pastel': r'api.*pastel|pastel.*api',
+    'pollo_broaster': r'broaster',
     'ensalada': r'ensalada|salad',
 }
 

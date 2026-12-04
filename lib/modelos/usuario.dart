@@ -20,6 +20,17 @@ class Usuario {
     required this.metaKcal,
   });
 
+  Usuario copyWith({int? metaKcal}) => Usuario(
+        id: id,
+        nombre: nombre,
+        edad: edad,
+        sexo: sexo,
+        pesoKg: pesoKg,
+        alturaCm: alturaCm,
+        condicion: condicion,
+        metaKcal: metaKcal ?? this.metaKcal,
+      );
+
   /// Estimación de referencia (Mifflin-St Jeor x actividad ligera 1.375).
   /// Es solo un valor orientativo; no reemplaza la indicación de un nutricionista.
   static int estimarMetaKcal({

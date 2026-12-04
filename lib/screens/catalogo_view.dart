@@ -22,18 +22,13 @@ class CatalogoView extends GetView<CatalogoController> {
         return ListView(
           padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
           children: [
-            _resumen(),
+            _resumen(context),
             const SizedBox(height: 16),
             TextField(
               onChanged: controller.buscar,
               decoration: InputDecoration(
                 hintText: 'Buscar plato',
                 prefixIcon: const Icon(Icons.search),
-                filled: true,
-                fillColor: Colors.white,
-                border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(16),
-                    borderSide: BorderSide.none),
               ),
             ),
             const SizedBox(height: 8),
@@ -46,7 +41,7 @@ class CatalogoView extends GetView<CatalogoController> {
               ),
             ),
             const SizedBox(height: 8),
-            ...lista.map(_tarjeta),
+            ...lista.map((plato) => _tarjeta(context, plato)),
             if (lista.isEmpty)
               const Padding(
                   padding: EdgeInsets.all(24),
@@ -58,12 +53,14 @@ class CatalogoView extends GetView<CatalogoController> {
     );
   }
 
-  Widget _resumen() {
+  Widget _resumen(BuildContext context) {
     final total = controller.totalImagenesDataset;
+    final colores = Theme.of(context).colorScheme;
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-          color: AppColors.lima, borderRadius: BorderRadius.circular(22)),
+          color: colores.primaryContainer,
+          borderRadius: BorderRadius.circular(22)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text('NutriFoto Dataset ${InfoDataset.version}',
             style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
@@ -93,14 +90,12 @@ class CatalogoView extends GetView<CatalogoController> {
         ]),
       );
 
-  Widget _tarjeta(Plato p) {
+  Widget _tarjeta(BuildContext context, Plato p) {
     final fotos = controller.imagenesDe(p.clave);
     final total = controller.totalDe(p.clave);
+    final colores = Theme.of(context).colorScheme;
     return Card(
-      color: Colors.white,
-      elevation: 0,
       margin: const EdgeInsets.only(bottom: 10),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       child: InkWell(
         borderRadius: BorderRadius.circular(20),
         onTap: fotos.isEmpty ? null : () => _galeria(p, fotos),
@@ -117,8 +112,8 @@ class CatalogoView extends GetView<CatalogoController> {
                           style: const TextStyle(
                               fontSize: 16, fontWeight: FontWeight.w700)),
                       Text('clase: ${p.clave} · ${p.porcion}',
-                          style: const TextStyle(
-                              fontSize: 12, color: Colors.black54)),
+                          style: TextStyle(
+                              fontSize: 12, color: colores.onSurfaceVariant)),
                     ]),
               ),
               Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
@@ -127,7 +122,9 @@ class CatalogoView extends GetView<CatalogoController> {
                 Text('$total fotos',
                     style: TextStyle(
                         fontSize: 12,
-                        color: total == 0 ? AppColors.alerta : Colors.black54)),
+                        color: total == 0
+                            ? AppColors.alerta
+                            : colores.onSurfaceVariant)),
               ]),
             ]),
             const SizedBox(height: 10),
@@ -148,7 +145,7 @@ class CatalogoView extends GetView<CatalogoController> {
             if (fotos.isNotEmpty) const SizedBox(height: 10),
             Wrap(spacing: 6, runSpacing: 6, children: [
               ...InfoDataset.fuentesDe(p.clave)
-                  .map((f) => _etiqueta(f, AppColors.crema)),
+                  .map((f) => _etiqueta(f, colores.surfaceContainerHighest)),
               if (p.esFrito) _etiqueta('Frito', const Color(0xFFFDE6CF)),
               if (p.altoSodio)
                 _etiqueta('Alto en sodio', const Color(0xFFFBE0E0)),

@@ -50,23 +50,32 @@ CLASES = [
 
 def dividir(dataset: Path, minimo: int):
     """Divide cada clase en train/val/test 70/15/15. Devuelve (clases, partes)."""
-    clases, excluidas = [], {}
+    clases, excluidas, conteos = [], {}, {}
     partes = {'train': [], 'val': [], 'test': []}
     for clase in CLASES:
         carpeta = dataset / clase
         fotos = sorted(p for p in carpeta.glob('*') if p.suffix.lower() in EXT) if carpeta.exists() else []
+        conteos[clase] = len(fotos)
         if len(fotos) < minimo:
             excluidas[clase] = len(fotos)
             continue
         indice = len(clases)
         clases.append(clase)
         random.Random(SEMILLA).shuffle(fotos)
-        n_test = n_val = max(2, round(len(fotos) * 0.15))
+        n_test = n_val = max(1, round(len(fotos) * 0.15))
         grupos = {'test': fotos[:n_test], 'val': fotos[n_test:n_test + n_val], 'train': fotos[n_test + n_val:]}
         for parte, lista in grupos.items():
             partes[parte] += [(str(p), indice) for p in lista]
     if excluidas:
-        print(f'EXCLUIDAS por tener menos de {minimo} fotos: {excluidas}')
+        faltantes = ', '.join(
+            f'{clase} ({cantidad}/{minimo})'
+            for clase, cantidad in excluidas.items()
+        )
+        raise SystemExit(
+            f'No se generará un modelo parcial: todas las clases deben tener '
+            f'al menos {minimo} fotos. Faltan: {faltantes}.'
+        )
+    print('Fotos por clase:', {c: conteos[c] for c in clases})
     return clases, partes
 
 
@@ -144,6 +153,9 @@ def exportar_tflite(modelo_inf, tmp: Path):
 
 
 def main(a):
+    if a.minimo < 3:
+        raise SystemExit('--minimo debe ser al menos 3 para separar train/val/test.')
+
     tf.keras.utils.set_random_seed(SEMILLA)
     dataset, salida, resultados = Path(a.dataset), Path(a.salida), Path(a.resultados)
     salida.mkdir(parents=True, exist_ok=True)
@@ -240,5 +252,5 @@ if __name__ == '__main__':
     p.add_argument('--epocas', type=int, default=15, help='épocas de la fase 1')
     p.add_argument('--epocas-ajuste', type=int, default=10, help='épocas del ajuste fino (0 = sin ajuste)')
     p.add_argument('--capas-ajuste', type=int, default=30, help='capas finales de MobileNetV2 que se ajustan')
-    p.add_argument('--minimo', type=int, default=40, help='fotos mínimas para incluir una clase')
+    p.add_argument('--minimo', type=int, default=25, help='fotos mínimas por cada una de las 15 clases')
     main(p.parse_args())

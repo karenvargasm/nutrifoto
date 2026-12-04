@@ -1,23 +1,36 @@
-# NutriFoto – Resumen de lo realizado
+# NutriFoto
 
-**Proyecto:** app móvil que reconoce platos bolivianos a partir de una foto, muestra sus calorías y da un consejo nutricional.
+Aplicación Flutter para reconocer platos bolivianos desde una foto y consultar
+una estimación nutricional local. Está pensada como herramienta informativa; no
+reemplaza la orientación de un profesional de salud.
 
-## Dataset
-- **15 clases (platos):** salteña, tucumana, silpancho, pique macho, sopa de maní, chairo, fricasé, majadito, sajta, anticucho, charquekan, papa rellena, api con pastel, pollo broaster y ensalada.
-- **Fuentes:** fotos propias, Wikimedia Commons (licencias libres) y Bing con filtro Creative Commons. PeruFoodNet (Univ. de Lima, CC BY 4.0) y Food-101 (ETH Zürich) como refuerzo al entrenar.
-- **Estructura:** una carpeta por plato (`dataset/<clase>/`); el nombre de la carpeta es la etiqueta. Autor y licencia de cada imagen en `dataset/creditos.csv`.
-- **Limpieza automática:** descarta imágenes dañadas, pequeñas y duplicadas, y las reduce a 512 px.
-- **Meta:** 100 fotos por plato (mínimo 40). División 70 / 15 / 15 para entrenamiento, validación y prueba.
+## Funcionalidades
 
-## Prototipo (Flutter + GetX)
-- **Arquitectura GetX:** controladores con variables `.obs`, pantallas con `Obx`, inyección con `Bindings` y `Get.put`, navegación con `Get.toNamed`.
-- **Base de datos SQLite, 4 tablas:** usuario, plato, registro_comida y resumen_semanal.
-- **Pantallas:** perfil inicial; menú con Inicio (calorías del día), Dataset (los 15 platos con sus fotos) y Semana (gráfico y resumen); Analizar comida (foto → plato → calorías → consejo → guardar).
-- **IA:** el reconocimiento todavía es simulado, y con fotos del dataset usa la etiqueta de su carpeta. El consejo se genera con plantillas según el perfil (diabetes, hipertensión, sobrepeso).
+- Selector de perfiles locales; cada persona mantiene su propia meta e
+  historial en el dispositivo (sin contraseña ni sincronización en la nube).
+- Meta diaria editable por perfil y modos claro/oscuro con preferencia guardada.
+- Clasificación en el dispositivo con MobileNetV2 y TensorFlow Lite. El modelo
+  actual reconoce 7 de los 15 platos del catálogo y muestra sus tres opciones
+  más probables para que el usuario pueda corregir la selección.
+- Calorías y macronutrientes de una tabla fija por porción estándar. La cantidad
+  elegida actualiza el total y el consejo nutricional.
+- Consejos locales con plantillas según el plato, el consumo diario y la
+  condición declarada; no se envían datos a un servicio externo.
+- Cámara y galería para analizar fotos, historial por perfil, resumen de los
+  últimos siete días y catálogo de platos.
 
-## Siguiente paso
-Entrenar MobileNetV2 con el dataset (notebook en `ml/`), exportar a TensorFlow Lite e integrarlo en la app.
+## Tecnologías
 
-## Limitaciones
-- Las calorías son aproximadas, por porción estándar.
-- La app es informativa: no reemplaza a un nutricionista.
+- Flutter y GetX para la interfaz, navegación y estado.
+- SQLite para el perfil, el catálogo nutricional y el historial.
+- TensorFlow Lite para la clasificación sin conexión.
+
+## Ejecución y desarrollo
+
+Consulta [README.md](README.md) para los requisitos de Flutter, ejecutar la app,
+entrenar el modelo y conocer las limitaciones de cada plataforma.
+
+El dataset y los resultados del entrenamiento están en `dataset/` y `ml/`.
+Actualmente, el modelo tiene una precisión top-1 de 79,2 % en su conjunto de
+prueba de 48 imágenes; las cifras y las clases reconocidas pueden cambiar al
+entrenarlo de nuevo.
