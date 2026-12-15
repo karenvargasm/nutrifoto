@@ -12,6 +12,10 @@ class DatabaseHelper {
   static const _version = 2;
   Database? _db;
 
+  /// Crea las tablas y los platos iniciales en otra base (la usan las pruebas).
+  static Future<void> crearEsquema(Database db) =>
+      instance._crearTablas(db, _version);
+
   Future<Database> get database async {
     _db ??= await _abrir();
     return _db!;

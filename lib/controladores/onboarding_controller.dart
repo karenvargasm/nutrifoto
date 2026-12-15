@@ -1,25 +1,30 @@
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:nutrifoto/utilidades/rutas.dart';
+import 'package:nutrifoto/controladores/providers.dart';
 import 'package:nutrifoto/controladores/sesion_controller.dart';
 import 'package:nutrifoto/modelos/usuario.dart';
-import 'package:nutrifoto/helpers_db/usuario_repository.dart';
 
-class OnboardingController extends GetxController {
-  final _repo = Get.find<UsuarioRepository>();
-  final _sesion = Get.find<SesionController>();
+/// Estado del formulario "Crear perfil" (los textos viven en la pantalla).
+class OnboardingState {
+  const OnboardingState({
+    this.sexo = 'M',
+    this.condicion = 'ninguna',
+    this.guardando = false,
+  });
 
-  final formKey = GlobalKey<FormState>();
-  final nombreCtrl = TextEditingController();
-  final edadCtrl = TextEditingController();
-  final pesoCtrl = TextEditingController();
-  final alturaCtrl = TextEditingController();
+  final String sexo;
+  final String condicion;
+  final bool guardando;
 
-  final sexo = 'M'.obs;
-  final condicion = 'ninguna'.obs;
-  final guardando = false.obs;
+  OnboardingState copyWith({String? sexo, String? condicion, bool? guardando}) =>
+      OnboardingState(
+        sexo: sexo ?? this.sexo,
+        condicion: condicion ?? this.condicion,
+        guardando: guardando ?? this.guardando,
+      );
+}
 
+class OnboardingNotifier extends Notifier<OnboardingState> {
   static const condiciones = {
     'ninguna': 'Ninguna',
     'diabetes': 'Diabetes',
@@ -27,59 +32,67 @@ class OnboardingController extends GetxController {
     'sobrepeso': 'Sobrepeso',
   };
 
-  String? validarNumero(String? v, {double min = 1, double max = 300}) {
+  @override
+  OnboardingState build() => const OnboardingState();
+
+  void elegirSexo(String sexo) => state = state.copyWith(sexo: sexo);
+
+  void elegirCondicion(String condicion) =>
+      state = state.copyWith(condicion: condicion);
+
+  static String? validarNumero(String? v, {double min = 1, double max = 300}) {
     final n = double.tryParse((v ?? '').replaceAll(',', '.'));
     if (n == null) return 'Ingresa un número';
     if (n < min || n > max) return 'Valor fuera de rango';
     return null;
   }
 
-  String? validarEdad(String? v) {
+  static String? validarEdad(String? v) {
     final n = int.tryParse((v ?? '').trim());
     if (n == null) return 'Ingresa una edad válida';
     if (n < 10 || n > 100) return 'Valor fuera de rango';
     return null;
   }
 
-  Future<void> guardar() async {
-    if (!formKey.currentState!.validate()) return;
-    guardando.value = true;
-
+  /// Guarda el perfil y lo deja como sesión activa.
+  /// Devuelve null si salió bien o el mensaje de error para mostrar.
+  Future<String?> guardar({
+    required String nombre,
+    required String edad,
+    required String peso,
+    required String altura,
+  }) async {
+    state = state.copyWith(guardando: true);
     try {
-      final edad = int.parse(edadCtrl.text);
-      final peso = double.parse(pesoCtrl.text.replaceAll(',', '.'));
-      final altura = double.parse(alturaCtrl.text.replaceAll(',', '.'));
+      final edadN = int.parse(edad.trim());
+      final pesoN = double.parse(peso.replaceAll(',', '.'));
+      final alturaN = double.parse(altura.replaceAll(',', '.'));
       final usuario = Usuario(
-        nombre: nombreCtrl.text.trim(),
-        edad: edad,
-        sexo: sexo.value,
-        pesoKg: peso,
-        alturaCm: altura,
-        condicion: condicion.value,
+        nombre: nombre.trim(),
+        edad: edadN,
+        sexo: state.sexo,
+        pesoKg: pesoN,
+        alturaCm: alturaN,
+        condicion: state.condicion,
         metaKcal: Usuario.estimarMetaKcal(
-            sexo: sexo.value, pesoKg: peso, alturaCm: altura, edad: edad),
+            sexo: state.sexo, pesoKg: pesoN, alturaCm: alturaN, edad: edadN),
       );
-      final id = await _repo.guardar(usuario);
-      final guardado = await _repo.porId(id);
+      final repo = ref.read(usuarioRepositoryProvider);
+      final id = await repo.guardar(usuario);
+      final guardado = await repo.porId(id);
       if (guardado == null) {
         throw StateError('El perfil no apareció después de guardarlo.');
       }
-      _sesion.iniciar(guardado);
-      Get.offAllNamed(Routes.menu);
+      ref.read(sesionProvider.notifier).iniciar(guardado);
+      return null;
     } catch (e) {
-      Get.snackbar('No se pudo guardar el perfil', '$e',
-          snackPosition: SnackPosition.BOTTOM);
+      return 'No se pudo guardar el perfil: $e';
     } finally {
-      guardando.value = false;
+      if (ref.mounted) state = state.copyWith(guardando: false);
     }
   }
-
-  @override
-  void onClose() {
-    nombreCtrl.dispose();
-    edadCtrl.dispose();
-    pesoCtrl.dispose();
-    alturaCtrl.dispose();
-    super.onClose();
-  }
 }
+
+final onboardingProvider =
+    NotifierProvider.autoDispose<OnboardingNotifier, OnboardingState>(
+        OnboardingNotifier.new);

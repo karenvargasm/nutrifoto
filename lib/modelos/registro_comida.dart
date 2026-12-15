@@ -1,3 +1,14 @@
+/// Tipos de comida que el usuario puede elegir.
+const tiposComida = ['desayuno', 'almuerzo', 'merienda', 'cena'];
+
+/// Tipo de comida sugerido según la hora del día.
+String tipoComidaPorHora(int hora) {
+  if (hora < 11) return 'desayuno';
+  if (hora < 15) return 'almuerzo';
+  if (hora < 18) return 'merienda';
+  return 'cena';
+}
+
 /// Una comida registrada por el usuario (lo que queda en el historial).
 class RegistroComida {
   final int? id;
@@ -43,6 +54,30 @@ class RegistroComida {
         consejo: m['consejo'] as String?,
         nombrePlato: m['nombre'] as String?,
         esFrito: (m['es_frito'] as int? ?? 0) == 1,
+      );
+
+  /// Copia con cambios (para editar una comida ya guardada).
+  RegistroComida copyWith({
+    int? platoId,
+    String? tipoComida,
+    double? confianza,
+    double? porciones,
+    int? kcalTotal,
+    String? consejo,
+  }) =>
+      RegistroComida(
+        id: id,
+        usuarioId: usuarioId,
+        platoId: platoId ?? this.platoId,
+        fechaHora: fechaHora,
+        tipoComida: tipoComida ?? this.tipoComida,
+        fotoPath: fotoPath,
+        confianza: confianza ?? this.confianza,
+        porciones: porciones ?? this.porciones,
+        kcalTotal: kcalTotal ?? this.kcalTotal,
+        consejo: consejo ?? this.consejo,
+        nombrePlato: nombrePlato,
+        esFrito: esFrito,
       );
 
   Map<String, dynamic> toMap() => {

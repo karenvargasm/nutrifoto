@@ -1,6 +1,6 @@
 # NutriFoto
 
-App móvil (Flutter + GetX) que reconoce platos bolivianos a partir de una foto, muestra sus calorías y da un consejo nutricional según el perfil del usuario. Proyecto de Programación Móvil (UCB).
+App móvil (Flutter + Riverpod) que reconoce platos bolivianos a partir de una foto, muestra sus calorías y da un consejo nutricional según el perfil del usuario. Proyecto de Programación Móvil (UCB).
 
 > App informativa: las calorías son aproximadas por porción estándar y no reemplaza a un nutricionista.
 
@@ -103,7 +103,7 @@ oscuro.
 pip install requests pillow icrawler
 python descargar_dataset.py                              # todos los platos
 python descargar_dataset.py --clases tucumana fricase    # solo algunos
-python descargar_dataset.py --solo-muestras              # solo actualiza las fotos de muestra de la app
+python descargar_dataset.py --solo-contar                # solo cuenta las fotos por plato
 ```
 
 - **Fuentes:** fotos propias (`fotos_propias/<clase>/`), Wikimedia Commons y Bing con filtro Creative Commons.
@@ -130,21 +130,31 @@ C:\Users\<usuario>\.venvs\nutrifoto-ml\Scripts\python ml/entrenar_modelo.py
 - **Entrada del modelo:** float32 `[1, 224, 224, 3]` con píxeles RGB 0-255; el modelo normaliza por dentro.
 - **Notebook para Colab con GPU:** [ml/NutriFoto_dataset_y_entrenamiento.ipynb](ml/NutriFoto_dataset_y_entrenamiento.ipynb).
 
+## Estado y navegación (Riverpod)
+
+- `ProviderScope` en `main.dart` inyecta el modelo TFLite y el tema guardado.
+- `sesionProvider` (perfil activo), `temaProvider`, `pestanaProvider` (Inicio · Semana).
+- `comidasHoyProvider` y `semanaProvider` se recargan solos cuando se guarda, edita o borra una comida (`versionRegistrosProvider`).
+- `escaneoProvider`: foto → clasificación → calorías → consejo → guardar.
+- `detalleComidaProvider(id)` + `registrosControllerProvider`: ver, editar (plato, porciones, tipo de comida; recalcula kcal y consejo) y eliminar una comida.
+- La navegación usa el `Navigator` de Flutter (rutas en `utilidades/rutas.dart` y `paginas.dart`).
+
+Después de guardar una foto se abre la pantalla de resultados de esa comida; desde ahí se puede editar. Tocar una comida en Inicio o en Semana abre la misma pantalla.
+
 ## Estructura
 
 ```
 lib/
   main.dart                 arranque: SQLite, carga del modelo, ruta inicial
-  controladores/            GetX: controladores y bindings
-  screens/                  pantallas: onboarding, inicio, dataset, semana, analizar
+  controladores/            Riverpod: providers y notifiers (sesión, tema, comidas, análisis, semana)
+  screens/                  pantallas: perfiles, onboarding, inicio, semana, analizar, detalle/edición
   modelos/                  Usuario, Plato, RegistroComida
   helpers_db/               SQLite (5 tablas) y repositorios; seed_platos.dart = tabla nutricional
   utilidades/
     clasificador_service.dart          modelo TFLite (MobileNetV2) y preprocesado de la foto
     asistente_nutricional_service.dart consejos y resumen semanal
 assets/model/               modelo .tflite y etiquetas
-assets/dataset/             fotos de muestra que se ven en la app
-dataset/                    dataset completo (no va dentro de la app)
+dataset/                    dataset de entrenamiento (no va dentro de la app ni se muestra al usuario)
 ml/                         entrenamiento y resultados
 esquema.sql                 esquema de la base de datos
 ```

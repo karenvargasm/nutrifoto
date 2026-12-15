@@ -6,7 +6,6 @@ import 'package:flutter/services.dart';
 import 'package:image/image.dart' as img;
 import 'package:tflite_flutter/tflite_flutter.dart';
 
-import 'package:nutrifoto/utilidades/dataset_assets.dart';
 
 /// Resultado de la IA predictiva: etiqueta del plato + confianza (0..1).
 class Prediccion {
@@ -103,11 +102,8 @@ class ClasificadorTFLite implements ClasificadorService {
 
   @override
   Future<List<Prediccion>> clasificar(String rutaImagen) async {
-    // Las fotos de muestra del dataset vienen dentro de la app (assets);
-    // las de cámara / galería son archivos.
-    final bytes = DatasetAssets.claseDeRuta(rutaImagen) != null
-        ? (await rootBundle.load(rutaImagen)).buffer.asUint8List()
-        : await File(rutaImagen).readAsBytes();
+    // Foto de la cámara o de la galería (archivo del dispositivo).
+    final bytes = await File(rutaImagen).readAsBytes();
 
     // Decodificar y redimensionar es lo más lento: se hace en otro isolate
     // para no congelar la pantalla.

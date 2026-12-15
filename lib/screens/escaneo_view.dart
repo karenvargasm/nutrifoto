@@ -1,126 +1,106 @@
-import 'dart:io';
-
-import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 
-import 'package:nutrifoto/fondos_pantalla/tema.dart';
-import 'package:nutrifoto/modelos/plato.dart';
 import 'package:nutrifoto/controladores/escaneo_controller.dart';
+import 'package:nutrifoto/screens/widgets_comida.dart';
+import 'package:nutrifoto/utilidades/mensajes.dart';
+import 'package:nutrifoto/utilidades/rutas.dart';
 
-class EscaneoView extends GetView<EscaneoController> {
+class EscaneoView extends ConsumerWidget {
   const EscaneoView({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final estado = ref.watch(escaneoProvider);
     return Scaffold(
       appBar: AppBar(title: const Text('Analizar comida')),
-      body: Obx(() => AnimatedSwitcher(
-            duration: const Duration(milliseconds: 260),
-            child: controller.rutaFoto.value == null
-                ? _elegirOrigen(context)
-                : _resultado(context, controller.rutaFoto.value!),
-          )),
-    );
-  }
-
-  Widget _resultado(BuildContext context, String ruta) => ListView(
-        key: ValueKey(ruta),
-        padding: const EdgeInsets.all(20),
-        children: [
-          controller.modeloDisponible
-              ? _avisoModelo(context)
-              : _avisoSinModelo(context),
-          GestureDetector(
-            onTap: () => _verFotoCompleta(ruta),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(24),
-              child: Container(
-                height: 300,
-                width: double.infinity,
-                color: Colors.black,
-                child: _imagen(ruta, BoxFit.contain),
-              ),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.only(top: 6),
-            child: Text(
-              'Toca la foto para verla en grande',
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-          ),
-          Align(
-            alignment: Alignment.centerRight,
-            child: TextButton.icon(
-              onPressed: controller.otraFoto,
-              icon: const Icon(Icons.refresh_rounded),
-              label: const Text('Cambiar foto'),
-            ),
-          ),
-          const SizedBox(height: 8),
-          if (controller.analizando.value)
-            const Center(
-              child: Padding(
-                padding: EdgeInsets.all(24),
-                child: CircularProgressIndicator(),
-              ),
-            )
-          else ...[
-            _opciones(),
-            const SizedBox(height: 16),
-            if (controller.platoElegido.value != null)
-              _detalle(controller.platoElegido.value!),
-            const SizedBox(height: 16),
-            _consejo(context),
-            const SizedBox(height: 24),
-            FilledButton.icon(
-              onPressed: controller.platoElegido.value == null
-                  ? null
-                  : controller.guardar,
-              icon: const Icon(Icons.bookmark_add_outlined),
-              label: const Text('Guardar en mi día'),
-            ),
-          ],
-        ],
-      );
-
-  /// Muestra la foto según de dónde venga: dataset (asset), web o archivo.
-  Widget _imagen(String ruta, BoxFit ajuste) {
-    if (controller.fotoEsDelDataset) return Image.asset(ruta, fit: ajuste);
-    if (kIsWeb) return Image.network(ruta, fit: ajuste);
-    return Image.file(File(ruta), fit: ajuste);
-  }
-
-  /// Foto a pantalla completa, con zoom (pellizcar o rueda del mouse).
-  void _verFotoCompleta(String ruta) {
-    Get.dialog(
-      Dialog.fullscreen(
-        backgroundColor: Colors.black,
-        child: Stack(children: [
-          Positioned.fill(
-            child: InteractiveViewer(
-              maxScale: 5,
-              child: Center(child: _imagen(ruta, BoxFit.contain)),
-            ),
-          ),
-          Positioned(
-            top: 12,
-            right: 12,
-            child: IconButton.filled(
-              onPressed: Get.back,
-              icon: const Icon(Icons.close),
-            ),
-          ),
-        ]),
+      body: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 260),
+        child: estado.rutaFoto == null
+            ? _elegirOrigen(context, ref)
+            : _resultado(context, ref, estado),
       ),
     );
   }
 
-  Widget _elegirOrigen(BuildContext context) {
+  Future<void> _tomar(WidgetRef ref, ImageSource origen) async {
+    final error = await ref.read(escaneoProvider.notifier).tomarFoto(origen);
+    if (error != null) mostrarMensaje(error);
+  }
+
+  /// Guarda y abre los resultados de esa comida, donde se pueden editar.
+  Future<void> _guardar(BuildContext context, WidgetRef ref) async {
+    try {
+      final id = await ref.read(escaneoProvider.notifier).guardar();
+      if (id == null || !context.mounted) return;
+      mostrarMensaje('Comida guardada en tu día');
+      Navigator.of(context)
+          .pushReplacementNamed(Routes.detalle, arguments: id);
+    } catch (e) {
+      mostrarMensaje('No se pudo guardar la comida: $e');
+    }
+  }
+
+  Widget _resultado(BuildContext context, WidgetRef ref, EscaneoState estado) {
+    final acciones = ref.read(escaneoProvider.notifier);
+    final plato = estado.platoElegido;
+    return ListView(
+      key: ValueKey(estado.rutaFoto),
+      padding: const EdgeInsets.all(20),
+      children: [
+        if (!acciones.modeloDisponible)
+          _avisoSinModelo(context, acciones.errorModelo),
+        FotoComida(ruta: estado.rutaFoto),
+        Align(
+          alignment: Alignment.centerRight,
+          child: TextButton.icon(
+            onPressed: acciones.otraFoto,
+            icon: const Icon(Icons.refresh_rounded),
+            label: const Text('Cambiar foto'),
+          ),
+        ),
+        const SizedBox(height: 8),
+        if (estado.analizando)
+          const Center(
+            child: Padding(
+              padding: EdgeInsets.all(24),
+              child: CircularProgressIndicator(),
+            ),
+          )
+        else ...[
+          _opciones(estado, acciones),
+          const SizedBox(height: 16),
+          if (plato != null) ...[
+            TarjetaNutricional(
+              plato: plato,
+              porciones: estado.porciones,
+              pie: SelectorPorciones(
+                  valor: estado.porciones,
+                  alCambiar: acciones.cambiarPorciones),
+            ),
+            const SizedBox(height: 16),
+            SelectorTipoComida(
+                valor: estado.tipoComida, alCambiar: acciones.cambiarTipo),
+            const SizedBox(height: 16),
+            TarjetaConsejo(texto: estado.consejo),
+          ],
+          const SizedBox(height: 24),
+          FilledButton.icon(
+            onPressed: plato == null || estado.guardando
+                ? null
+                : () => _guardar(context, ref),
+            icon: const Icon(Icons.bookmark_add_outlined),
+            label: const Text('Guardar en mi día'),
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget _elegirOrigen(BuildContext context, WidgetRef ref) {
     final colores = Theme.of(context).colorScheme;
+    final puedeUsarCamara = ref.read(escaneoProvider.notifier).puedeUsarCamara;
     return Center(
         key: const ValueKey('elegir-origen'),
         child: SingleChildScrollView(
@@ -150,186 +130,58 @@ class EscaneoView extends GetView<EscaneoController> {
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             const SizedBox(height: 24),
-            if (controller.puedeUsarCamara) ...[
+            if (puedeUsarCamara) ...[
               FilledButton.icon(
-                onPressed: () => controller.tomarFoto(ImageSource.camera),
+                onPressed: () => _tomar(ref, ImageSource.camera),
                 icon: const Icon(Icons.photo_camera_rounded),
                 label: const Text('Tomar una foto'),
               ),
               const SizedBox(height: 8),
             ],
             OutlinedButton.icon(
-              onPressed: () => controller.tomarFoto(ImageSource.gallery),
+              onPressed: () => _tomar(ref, ImageSource.gallery),
               icon: const Icon(Icons.photo_library_outlined),
-              label: Text(controller.puedeUsarCamara
+              label: Text(puedeUsarCamara
                   ? 'Subir desde la galería'
                   : 'Elegir una imagen'),
-            ),
-            const SizedBox(height: 8),
-            TextButton.icon(
-              onPressed: _elegirDelDataset,
-              icon: const Icon(Icons.collections_outlined),
-              label: const Text('Probar con una foto del dataset'),
             ),
           ]),
         ));
   }
 
-  Future<void> _elegirDelDataset() async {
-    final fotos = await controller.fotosDelDataset();
-    if (fotos.isEmpty) {
-      Get.snackbar('Sin imágenes',
-          'Ejecuta descargar_dataset.py para agregar fotos al dataset.',
-          snackPosition: SnackPosition.BOTTOM);
-      return;
-    }
-    Get.bottomSheet(
-      Container(
-        height: 460,
-        padding: const EdgeInsets.all(16),
-        decoration: const BoxDecoration(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-        ),
-        child: Column(children: [
-          const Text('Elige una foto del dataset',
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-          const SizedBox(height: 12),
-          Expanded(
-            child: GridView.builder(
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 4, mainAxisSpacing: 6, crossAxisSpacing: 6),
-              itemCount: fotos.length,
-              itemBuilder: (_, i) => InkWell(
-                onTap: () {
-                  Get.back();
-                  controller.usarFotoDelDataset(fotos[i]);
-                },
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(8),
-                  child: Image.asset(fotos[i], fit: BoxFit.cover),
-                ),
-              ),
-            ),
-          ),
-        ]),
-      ),
-      isScrollControlled: true,
-    );
-  }
-
   /// El modelo no cargó: se avisa y no se muestran resultados inventados.
-  Widget _avisoSinModelo(BuildContext context) => Container(
+  Widget _avisoSinModelo(BuildContext context, String? error) => Container(
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
             color: Theme.of(context).colorScheme.errorContainer,
             borderRadius: BorderRadius.circular(12)),
         child: Text(
-            'El modelo de reconocimiento no está disponible.\n${controller.errorModelo ?? ''}',
+            'El modelo de reconocimiento no está disponible.\n${error ?? ''}',
             style: TextStyle(
                 fontSize: 12,
                 color: Theme.of(context).colorScheme.onErrorContainer)),
       );
 
-  /// El modelo real solo conoce los platos con los que fue entrenado.
-  Widget _avisoModelo(BuildContext context) => Container(
-        margin: const EdgeInsets.only(bottom: 12),
-        padding: const EdgeInsets.all(10),
-        decoration: BoxDecoration(
-            color: Theme.of(context).colorScheme.secondaryContainer,
-            borderRadius: BorderRadius.circular(12)),
-        child: Text(
-            'Modelo MobileNetV2 en el dispositivo · reconoce ${controller.clasesModelo.length} platos: '
-            '${controller.clasesModelo.join(', ')}.',
-            style: TextStyle(
-                fontSize: 12,
-                color: Theme.of(context).colorScheme.onSecondaryContainer)),
-      );
-
   /// Top 3 del clasificador; el usuario puede corregir.
-  Widget _opciones() =>
+  Widget _opciones(EscaneoState estado, EscaneoNotifier acciones) =>
       Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const Text('¿Es alguno de estos?',
-            style: TextStyle(fontWeight: FontWeight.w600)),
+        Text(
+            estado.predicciones.isEmpty
+                ? 'No se pudo reconocer el plato.'
+                : '¿Es alguno de estos?',
+            style: const TextStyle(fontWeight: FontWeight.w600)),
         const SizedBox(height: 8),
         Wrap(
           spacing: 8,
-          children: controller.predicciones.map((par) {
+          children: estado.predicciones.map((par) {
             final (plato, conf) = par;
             return ChoiceChip(
               label: Text('${plato.nombre} ${(conf * 100).round()}%'),
-              selected: controller.platoElegido.value?.id == plato.id,
-              onSelected: (_) => controller.elegir(plato, conf),
+              selected: estado.platoElegido?.id == plato.id,
+              onSelected: (_) => acciones.elegir(plato, conf),
             );
           }).toList(),
         ),
       ]);
-
-  Widget _detalle(Plato p) => Card(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child:
-              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Row(children: [
-              Expanded(
-                  child: Text(p.nombre,
-                      style: const TextStyle(
-                          fontSize: 18, fontWeight: FontWeight.w700))),
-              Text('${controller.kcalTotal}',
-                  style: const TextStyle(
-                      fontSize: 30, fontWeight: FontWeight.w700)),
-              const Text(' kcal'),
-            ]),
-            Text('Porción estándar: ${p.porcion}',
-                style: const TextStyle(fontSize: 12)),
-            const SizedBox(height: 12),
-            Wrap(spacing: 8, children: [
-              _macro('Proteínas', p.proteinasG, AppColors.proteina),
-              _macro('Carbos', p.carbohidratosG, AppColors.carbo),
-              _macro('Grasas', p.grasasG, AppColors.grasa),
-            ]),
-            const SizedBox(height: 12),
-            Row(children: [
-              const Text('Porciones'),
-              Expanded(
-                child: Slider(
-                  value: controller.porciones.value,
-                  min: 0.5,
-                  max: 2,
-                  divisions: 3,
-                  label: '${controller.porciones.value}',
-                  onChanged: controller.cambiarPorciones,
-                ),
-              ),
-              Text('x${controller.porciones.value}'),
-            ]),
-          ]),
-        ),
-      );
-
-  Widget _macro(String nombre, double g, Color color) => Chip(
-        avatar: CircleAvatar(backgroundColor: color, radius: 6),
-        label: Text('$nombre ${(g * controller.porciones.value).round()} g'),
-      );
-
-  Widget _consejo(BuildContext context) => Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: Theme.of(context).colorScheme.secondaryContainer,
-          borderRadius: BorderRadius.circular(20),
-        ),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Row(children: [
-            Icon(Icons.auto_awesome,
-                color: Theme.of(context).colorScheme.primary, size: 18),
-            SizedBox(width: 6),
-            Text('Consejo nutricional',
-                style: TextStyle(fontWeight: FontWeight.w600)),
-          ]),
-          const SizedBox(height: 8),
-          Text(controller.consejo.value.isEmpty
-              ? 'Generando...'
-              : controller.consejo.value),
-        ]),
-      );
 }

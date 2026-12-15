@@ -1,45 +1,52 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:nutrifoto/controladores/login_controller.dart';
+import 'package:nutrifoto/controladores/menu_principal_controller.dart';
+import 'package:nutrifoto/controladores/sesion_controller.dart';
+import 'package:nutrifoto/modelos/usuario.dart';
+import 'package:nutrifoto/utilidades/rutas.dart';
 
-class LoginView extends GetView<LoginController> {
+class LoginView extends ConsumerWidget {
   const LoginView({super.key});
 
+  void _seleccionar(BuildContext context, WidgetRef ref, Usuario perfil) {
+    ref.read(sesionProvider.notifier).iniciar(perfil);
+    ref.read(pestanaProvider.notifier).cambiar(0);
+    Navigator.of(context).pushNamedAndRemoveUntil(Routes.menu, (_) => false);
+  }
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final colors = Theme.of(context).colorScheme;
     return Scaffold(
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 520),
-            child: Obx(() {
-              if (controller.cargando.value) {
-                return const Center(child: CircularProgressIndicator());
-              }
-              if (controller.error.value != null) {
-                return Center(
-                  child: Padding(
-                    padding: const EdgeInsets.all(24),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const Icon(Icons.error_outline_rounded, size: 40),
-                        const SizedBox(height: 12),
-                        Text(controller.error.value!,
-                            textAlign: TextAlign.center),
-                        const SizedBox(height: 16),
-                        OutlinedButton.icon(
-                          onPressed: controller.cargarPerfiles,
-                          icon: const Icon(Icons.refresh_rounded),
-                          label: const Text('Volver a intentar'),
-                        ),
-                      ],
-                    ),
+            child: ref.watch(perfilesProvider).when(
+              loading: () => const Center(child: CircularProgressIndicator()),
+              error: (e, _) => Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(Icons.error_outline_rounded, size: 40),
+                      const SizedBox(height: 12),
+                      Text('No se pudieron cargar los perfiles: $e',
+                          textAlign: TextAlign.center),
+                      const SizedBox(height: 16),
+                      OutlinedButton.icon(
+                        onPressed: () => ref.invalidate(perfilesProvider),
+                        icon: const Icon(Icons.refresh_rounded),
+                        label: const Text('Volver a intentar'),
+                      ),
+                    ],
                   ),
-                );
-              }
+                ),
+              ),
+              data: (perfiles) {
               return ListView(
                 padding: const EdgeInsets.fromLTRB(24, 40, 24, 24),
                 children: [
@@ -73,7 +80,7 @@ class LoginView extends GetView<LoginController> {
                   const SizedBox(height: 24),
                   AnimatedSwitcher(
                     duration: const Duration(milliseconds: 250),
-                    child: controller.perfiles.isEmpty
+                    child: perfiles.isEmpty
                         ? const Padding(
                             key: ValueKey('sin-perfiles'),
                             padding: EdgeInsets.symmetric(vertical: 16),
@@ -85,7 +92,7 @@ class LoginView extends GetView<LoginController> {
                         : Column(
                             key: const ValueKey('perfiles'),
                             children: [
-                              for (final perfil in controller.perfiles)
+                              for (final perfil in perfiles)
                                 Padding(
                                   padding: const EdgeInsets.only(bottom: 10),
                                   child: Card(
@@ -111,7 +118,7 @@ class LoginView extends GetView<LoginController> {
                                           Icons.arrow_forward_ios_rounded,
                                           size: 16),
                                       onTap: () =>
-                                          controller.seleccionar(perfil),
+                                          _seleccionar(context, ref, perfil),
                                     ),
                                   ),
                                 ),
@@ -120,7 +127,8 @@ class LoginView extends GetView<LoginController> {
                   ),
                   const SizedBox(height: 8),
                   FilledButton.icon(
-                    onPressed: controller.crearPerfil,
+                    onPressed: () =>
+                        Navigator.of(context).pushNamed(Routes.onboarding),
                     icon: const Icon(Icons.person_add_alt_1_rounded),
                     label: const Text('Crear perfil'),
                   ),
@@ -135,7 +143,8 @@ class LoginView extends GetView<LoginController> {
                   ),
                 ],
               );
-            }),
+              },
+            ),
           ),
         ),
       ),

@@ -1,19 +1,32 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
+import 'package:nutrifoto/controladores/comidas_controller.dart';
+import 'package:nutrifoto/controladores/sesion_controller.dart';
+import 'package:nutrifoto/controladores/tema_controller.dart';
+import 'package:nutrifoto/modelos/registro_comida.dart';
+import 'package:nutrifoto/modelos/usuario.dart';
 import 'package:nutrifoto/reportes/anillo_calorias.dart';
-import 'package:nutrifoto/controladores/home_controller.dart';
+import 'package:nutrifoto/utilidades/mensajes.dart';
+import 'package:nutrifoto/utilidades/rutas.dart';
 
 enum _AccionCuenta { cambiarPerfil, cambiarTema }
 
-class HomeView extends GetView<HomeController> {
+class HomeView extends ConsumerWidget {
   const HomeView({super.key});
 
+  void _cambiarPerfil(BuildContext context, WidgetRef ref) {
+    Navigator.of(context).pushNamedAndRemoveUntil(Routes.login, (_) => false);
+    ref.read(sesionProvider.notifier).cerrar();
+  }
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final hoy = DateFormat("EEEE d 'de' MMMM", 'es').format(DateTime.now());
     final colores = Theme.of(context).colorScheme;
+    final usuario = ref.watch(sesionProvider);
+    final comidas = ref.watch(comidasHoyProvider);
     return Scaffold(
       appBar: AppBar(
         title: const Text('NutriFoto',
@@ -21,24 +34,21 @@ class HomeView extends GetView<HomeController> {
         actions: [
           PopupMenuButton<_AccionCuenta>(
             tooltip: 'Perfil y apariencia',
-            icon: Obx(() {
-              final nombre = controller.usuario.value?.nombre ?? 'Perfil';
-              return CircleAvatar(
-                radius: 17,
-                backgroundColor: colores.primaryContainer,
-                foregroundColor: colores.onPrimaryContainer,
-                child: Text(_iniciales(nombre),
-                    style: const TextStyle(
-                        fontSize: 12, fontWeight: FontWeight.w700)),
-              );
-            }),
+            icon: CircleAvatar(
+              radius: 17,
+              backgroundColor: colores.primaryContainer,
+              foregroundColor: colores.onPrimaryContainer,
+              child: Text(_iniciales(usuario?.nombre ?? 'Perfil'),
+                  style: const TextStyle(
+                      fontSize: 12, fontWeight: FontWeight.w700)),
+            ),
             onSelected: (accion) async {
               switch (accion) {
                 case _AccionCuenta.cambiarPerfil:
-                  controller.cambiarPerfil();
+                  _cambiarPerfil(context, ref);
                   break;
                 case _AccionCuenta.cambiarTema:
-                  await controller.alternarTema();
+                  await ref.read(temaProvider.notifier).alternar();
                   break;
               }
             },
@@ -71,105 +81,126 @@ class HomeView extends GetView<HomeController> {
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
       floatingActionButton: FloatingActionButton.extended(
         heroTag: 'nutrifoto-analizar-comida',
-        onPressed: controller.escanear,
+        onPressed: () => Navigator.of(context).pushNamed(Routes.escaneo),
         backgroundColor: colores.primary,
         foregroundColor: colores.onPrimary,
         icon: const Icon(Icons.add_a_photo_rounded),
         label: const Text('Analizar comida'),
       ),
-      body: Obx(() {
-        if (controller.cargando.value) {
-          return const Center(child: CircularProgressIndicator());
-        }
-        final nombre = controller.usuario.value?.nombre ?? '';
-        return AnimatedSwitcher(
-          duration: const Duration(milliseconds: 280),
-          child: RefreshIndicator(
-            key: ValueKey(
-                '${controller.usuario.value?.id}-${controller.registrosHoy.length}'),
-            onRefresh: controller.cargar,
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(20, 8, 20, 112),
-              children: [
-                Text(hoy, style: Theme.of(context).textTheme.bodyMedium),
-                const SizedBox(height: 4),
-                Text(
-                  'Hola, $nombre',
-                  style: Theme.of(context)
-                      .textTheme
-                      .headlineSmall
-                      ?.copyWith(fontWeight: FontWeight.w800),
+      body: usuario == null
+          ? const SizedBox.shrink()
+          : comidas.when(
+              skipLoadingOnReload: true,
+              loading: () => const Center(child: CircularProgressIndicator()),
+              error: (e, _) => Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Text('No se pudieron cargar tus comidas: $e',
+                      textAlign: TextAlign.center),
                 ),
-                const SizedBox(height: 18),
-                _resumenDelDia(context),
-                const SizedBox(height: 24),
-                Row(
+              ),
+              data: (registrosHoy) => RefreshIndicator(
+                onRefresh: () => ref.refresh(comidasHoyProvider.future),
+                child: ListView(
+                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 112),
                   children: [
-                    Expanded(
-                      child: Text('Comidas de hoy',
-                          style: Theme.of(context).textTheme.titleLarge),
+                    Text(hoy, style: Theme.of(context).textTheme.bodyMedium),
+                    const SizedBox(height: 4),
+                    Text(
+                      'Hola, ${usuario.nombre}',
+                      style: Theme.of(context)
+                          .textTheme
+                          .headlineSmall
+                          ?.copyWith(fontWeight: FontWeight.w800),
                     ),
-                    Text('${controller.registrosHoy.length}',
-                        style:
-                            Theme.of(context).textTheme.titleMedium?.copyWith(
-                                  color: colores.onSurfaceVariant,
-                                )),
+                    const SizedBox(height: 18),
+                    _resumenDelDia(context, ref, usuario, registrosHoy),
+                    const SizedBox(height: 24),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text('Comidas de hoy',
+                              style: Theme.of(context).textTheme.titleLarge),
+                        ),
+                        Text('${registrosHoy.length}',
+                            style: Theme.of(context)
+                                .textTheme
+                                .titleMedium
+                                ?.copyWith(color: colores.onSurfaceVariant)),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+                    if (registrosHoy.isEmpty)
+                      Card(
+                        child: Padding(
+                          padding: const EdgeInsets.all(24),
+                          child: Column(
+                            children: [
+                              Icon(Icons.no_meals_outlined,
+                                  size: 38, color: colores.secondary),
+                              const SizedBox(height: 10),
+                              const Text(
+                                'Aún no registraste comidas.',
+                                textAlign: TextAlign.center,
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                'Toca “Analizar comida” para tomar o elegir una foto.',
+                                textAlign: TextAlign.center,
+                                style: Theme.of(context).textTheme.bodySmall,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ...registrosHoy.map((r) => _tarjetaComida(context, r)),
                   ],
                 ),
-                const SizedBox(height: 10),
-                if (controller.registrosHoy.isEmpty)
-                  Card(
-                    child: Padding(
-                      padding: const EdgeInsets.all(24),
-                      child: Column(
-                        children: [
-                          Icon(Icons.no_meals_outlined,
-                              size: 38, color: colores.secondary),
-                          const SizedBox(height: 10),
-                          const Text(
-                            'Aún no registraste comidas.',
-                            textAlign: TextAlign.center,
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            'Toca “Analizar comida” para tomar o elegir una foto.',
-                            textAlign: TextAlign.center,
-                            style: Theme.of(context).textTheme.bodySmall,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ...controller.registrosHoy.map((r) => Card(
-                      margin: const EdgeInsets.only(bottom: 8),
-                      child: ListTile(
-                        leading: CircleAvatar(
-                          backgroundColor: colores.secondaryContainer,
-                          foregroundColor: colores.onSecondaryContainer,
-                          child: Icon(r.esFrito
-                              ? Icons.local_fire_department_rounded
-                              : Icons.restaurant_rounded),
-                        ),
-                        title: Text(r.nombrePlato ?? 'Plato',
-                            style:
-                                const TextStyle(fontWeight: FontWeight.w600)),
-                        subtitle: Text(
-                            '${r.tipoComida} · ${DateFormat.Hm().format(r.fechaHora)}'),
-                        trailing: Text('${r.kcalTotal} kcal',
-                            style:
-                                const TextStyle(fontWeight: FontWeight.w700)),
-                      ),
-                    )),
-              ],
+              ),
             ),
-          ),
-        );
-      }),
     );
   }
 
-  Widget _resumenDelDia(BuildContext context) {
+  /// Una comida de la lista. Al tocarla se abren sus resultados para verlos o editarlos.
+  Widget _tarjetaComida(BuildContext context, RegistroComida r) {
     final colores = Theme.of(context).colorScheme;
+    return Card(
+      margin: const EdgeInsets.only(bottom: 8),
+      child: ListTile(
+        onTap: r.id == null
+            ? null
+            : () => Navigator.of(context)
+                .pushNamed(Routes.detalle, arguments: r.id),
+        leading: CircleAvatar(
+          backgroundColor: colores.secondaryContainer,
+          foregroundColor: colores.onSecondaryContainer,
+          child: Icon(r.esFrito
+              ? Icons.local_fire_department_rounded
+              : Icons.restaurant_rounded),
+        ),
+        title: Text(r.nombrePlato ?? 'Plato',
+            style: const TextStyle(fontWeight: FontWeight.w600)),
+        subtitle: Text(
+            '${r.tipoComida} · ${DateFormat.Hm().format(r.fechaHora)} · x${_porciones(r.porciones)}'),
+        trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+          Text('${r.kcalTotal} kcal',
+              style: const TextStyle(fontWeight: FontWeight.w700)),
+          const SizedBox(width: 4),
+          Icon(Icons.chevron_right_rounded, color: colores.onSurfaceVariant),
+        ]),
+      ),
+    );
+  }
+
+  String _porciones(double p) =>
+      p == p.roundToDouble() ? p.toStringAsFixed(0) : p.toString();
+
+  Widget _resumenDelDia(BuildContext context, WidgetRef ref, Usuario usuario,
+      List<RegistroComida> registrosHoy) {
+    final colores = Theme.of(context).colorScheme;
+    final kcalHoy = registrosHoy.fold<int>(0, (s, r) => s + r.kcalTotal);
+    final meta = usuario.metaKcal;
+    final progreso = meta <= 0 ? 0.0 : (kcalHoy / meta).clamp(0.0, 1.0);
     return Card(
       color: colores.primaryContainer,
       child: Padding(
@@ -177,9 +208,9 @@ class HomeView extends GetView<HomeController> {
         child: LayoutBuilder(
           builder: (context, constraints) {
             final anillo = AnilloCalorias(
-              consumidas: controller.kcalHoy,
-              restantes: controller.kcalRestantes,
-              progreso: controller.progreso,
+              consumidas: kcalHoy,
+              restantes: meta - kcalHoy,
+              progreso: progreso,
             );
             final detalles = Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -187,15 +218,15 @@ class HomeView extends GetView<HomeController> {
                 Text('Tu meta diaria',
                     style: Theme.of(context).textTheme.bodyMedium),
                 const SizedBox(height: 2),
-                Text('${controller.meta} kcal',
+                Text('$meta kcal',
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                           fontWeight: FontWeight.w800,
                         )),
                 const SizedBox(height: 4),
-                Text('${controller.kcalHoy} kcal consumidas'),
+                Text('$kcalHoy kcal consumidas'),
                 const SizedBox(height: 8),
                 TextButton.icon(
-                  onPressed: () => _editarMeta(context),
+                  onPressed: () => _editarMeta(context, ref, meta),
                   style: TextButton.styleFrom(
                     padding: EdgeInsets.zero,
                     minimumSize: const Size(0, 36),
@@ -228,8 +259,9 @@ class HomeView extends GetView<HomeController> {
     );
   }
 
-  Future<void> _editarMeta(BuildContext context) async {
-    final campo = TextEditingController(text: '${controller.meta}');
+  Future<void> _editarMeta(
+      BuildContext context, WidgetRef ref, int metaActual) async {
+    final campo = TextEditingController(text: '$metaActual');
     final formulario = GlobalKey<FormState>();
     final nuevaMeta = await showDialog<int>(
       context: context,
@@ -278,12 +310,9 @@ class HomeView extends GetView<HomeController> {
     );
     campo.dispose();
     if (nuevaMeta == null) return;
-    final guardada = await controller.actualizarMeta(nuevaMeta);
-    if (!guardada && context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('No se pudo actualizar la meta.')),
-      );
-    }
+    final guardada =
+        await ref.read(sesionProvider.notifier).actualizarMeta(nuevaMeta);
+    if (!guardada) mostrarMensaje('No se pudo actualizar la meta.');
   }
 
   String _iniciales(String nombre) {

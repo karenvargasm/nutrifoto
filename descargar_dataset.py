@@ -7,31 +7,29 @@ Qué hace:
   3. Descarga fotos de Bing filtradas por licencia Creative Commons (opcional).
   4. Limpia: descarta dañadas, muy pequeñas y duplicadas; reduce a 512 px.
   5. Guarda todo en  dataset/<clase>/  y un registro de autores y licencias en dataset/creditos.csv
-  6. Copia unas fotos de muestra por clase a  assets/dataset/<clase>/  para que la app las muestre,
-     y escribe assets/dataset/resumen.json con la cantidad de fotos por clase.
+  6. Muestra cuántas fotos hay por plato. El dataset NO se copia a la app: el usuario
+     solo ve el modelo ya entrenado (assets/model/).
 
 Uso (desde la carpeta del proyecto, en la terminal de VS Code):
     pip install requests pillow icrawler
-    python descargar_dataset.py                 # 60 fotos web por plato, 8 muestras en la app
-    python descargar_dataset.py --por-clase 100 --muestras 12
+    python descargar_dataset.py                 # 60 fotos web por plato
+    python descargar_dataset.py --por-clase 100
     python descargar_dataset.py --sin-bing      # solo Wikimedia Commons + fotos propias
     python descargar_dataset.py --clases tucumana fricase   # solo algunos platos
 
 Después: revisa las carpetas de dataset/ y mueve las fotos que no sean el plato a
 dataset_descartadas/<clase>/ (así no se vuelven a descargar);
-vuelve a correr con  --solo-muestras  para actualizar la app sin descargar de nuevo.
+y entrena con  python ml/entrenar_modelo.py
 """
 import argparse
 import csv
 import hashlib
 import io
-import json
 import logging
 import re
 import shutil
 import time
 import unicodedata
-from datetime import datetime
 from pathlib import Path
 
 import requests
@@ -41,7 +39,6 @@ BASE = Path(__file__).resolve().parent
 DATASET = BASE / 'dataset'
 PROPIAS = BASE / 'fotos_propias'
 DESCARTADAS = BASE / 'dataset_descartadas'  # fotos revisadas a mano que NO son el plato
-ASSETS = BASE / 'assets' / 'dataset'
 EXT = {'.jpg', '.jpeg', '.png', '.webp', '.bmp'}
 UA = {'User-Agent': 'NutriFoto-dataset/0.3 (proyecto universitario UCB; uso academico)'}
 
@@ -227,25 +224,12 @@ def bing(c, busquedas, limite, licencia):
     return n
 
 
-def copiar_muestras(muestras):
-    """Copia fotos de muestra a assets/dataset/<clase>/ y escribe resumen.json."""
+def contar_fotos():
+    """Cantidad de fotos por plato en dataset/<clase>/."""
     totales = {}
     for nombre in CLASES:
         origen = DATASET / nombre
-        destino = ASSETS / nombre
-        destino.mkdir(parents=True, exist_ok=True)
-        for viejo in destino.iterdir():
-            if viejo.suffix.lower() in EXT:
-                viejo.unlink()
-        fotos = sorted(p for p in origen.glob('*') if p.suffix.lower() in EXT) if origen.exists() else []
-        fotos.sort(key=lambda p: (not p.name.startswith('propias'), p.name))  # primero las propias
-        totales[nombre] = len(fotos)
-        for i, p in enumerate(fotos[:muestras]):
-            im = Image.open(p).convert('RGB')
-            im.thumbnail((320, 320))
-            im.save(destino / f'{nombre}_{i:02d}.jpg', quality=85)
-    resumen = {'generado': datetime.now().isoformat(timespec='seconds'), 'clases': totales}
-    (ASSETS / 'resumen.json').write_text(json.dumps(resumen, ensure_ascii=False, indent=2), encoding='utf-8')
+        totales[nombre] = sum(1 for p in origen.glob('*') if p.suffix.lower() in EXT) if origen.exists() else 0
     return totales
 
 
@@ -264,16 +248,15 @@ def guardar_creditos():
 def main():
     ap = argparse.ArgumentParser(description='Arma el dataset de NutriFoto')
     ap.add_argument('--por-clase', type=int, default=60, help='fotos web nuevas por plato (Commons + Bing)')
-    ap.add_argument('--muestras', type=int, default=8, help='fotos por plato que se copian a la app')
     ap.add_argument('--sin-bing', action='store_true', help='no usar Bing, solo Wikimedia Commons')
     ap.add_argument('--sin-filtro-licencia', action='store_true',
                     help='Bing sin filtro Creative Commons (solo para uso académico)')
-    ap.add_argument('--solo-muestras', action='store_true', help='no descargar; solo actualizar la app')
+    ap.add_argument('--solo-contar', action='store_true', help='no descargar; solo contar las fotos')
     ap.add_argument('--clases', nargs='+', choices=list(CLASES), metavar='CLASE',
                     help='descargar solo estos platos (por defecto, todos)')
     args = ap.parse_args()
 
-    if not args.solo_muestras:
+    if not args.solo_contar:
         print(f'Dataset en: {DATASET}\n')
         for nombre, (q_commons, q_bing) in CLASES.items():
             if args.clases and nombre not in args.clases:
@@ -291,14 +274,14 @@ def main():
             guardar_creditos()
             CREDITOS.clear()
 
-    totales = copiar_muestras(args.muestras)
+    totales = contar_fotos()
     print('\nFotos por plato en dataset/:')
     for nombre, n in totales.items():
         aviso = '  <- pocas: agrega fotos propias' if n < 40 else ''
         print(f'  {nombre:15s} {n:4d}{aviso}')
-    print(f'\nTotal: {sum(totales.values())} imágenes. Muestras copiadas a {ASSETS}')
+    print(f'\nTotal: {sum(totales.values())} imágenes.')
     print('Revisa dataset/ y mueve lo que no sea el plato a dataset_descartadas/<clase>/; luego:'
-          '  python descargar_dataset.py --solo-muestras')
+          '  python ml/entrenar_modelo.py')
 
 
 if __name__ == '__main__':

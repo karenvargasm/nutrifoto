@@ -44,6 +44,22 @@ class RegistroRepository {
     );
   }
 
+  /// Una comida con el nombre del plato (para la pantalla de detalle).
+  Future<RegistroComida?> porId(int id) async {
+    final db = _database ?? await DatabaseHelper.instance.database;
+    final filas = await db.rawQuery('$_select WHERE r.id = ? LIMIT 1', [id]);
+    return filas.isEmpty ? null : RegistroComida.fromMap(filas.first);
+  }
+
+  /// Guarda los cambios de una comida ya registrada.
+  Future<void> actualizar(RegistroComida r) async {
+    if (r.id == null) throw ArgumentError('La comida no tiene id.');
+    final db = _database ?? await DatabaseHelper.instance.database;
+    final filas = await db.update('registro_comida', r.toMap(),
+        where: 'id = ?', whereArgs: [r.id]);
+    if (filas != 1) throw StateError('No se encontró la comida para editarla.');
+  }
+
   Future<void> eliminar(int id) async {
     final db = _database ?? await DatabaseHelper.instance.database;
     await db.delete('registro_comida', where: 'id = ?', whereArgs: [id]);

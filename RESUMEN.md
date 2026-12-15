@@ -17,11 +17,12 @@ reemplaza la orientación de un profesional de salud.
 - Consejos locales con plantillas según el plato, el consumo diario y la
   condición declarada; no se envían datos a un servicio externo.
 - Cámara y galería para analizar fotos, historial por perfil, resumen de los
-  últimos siete días y catálogo de platos.
+  últimos siete días. Cada comida guardada se puede abrir para ver sus resultados,
+  corregir el plato, las porciones o el tipo de comida, o eliminarla.
 
 ## Tecnologías
 
-- Flutter y GetX para la interfaz, navegación y estado.
+- Flutter para la interfaz y la navegación; Riverpod para el estado y la inyección de dependencias.
 - SQLite para el perfil, el catálogo nutricional y el historial.
 - TensorFlow Lite para la clasificación sin conexión.
 

@@ -1,53 +1,75 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import 'package:nutrifoto/controladores/historial_controller.dart';
+import 'package:nutrifoto/utilidades/rutas.dart';
 
-class HistorialView extends GetView<HistorialController> {
+class HistorialView extends ConsumerWidget {
   const HistorialView({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
       appBar: AppBar(title: const Text('Mi semana')),
-      body: Obx(() => ListView(
-            padding: const EdgeInsets.all(20),
-            children: [
-              _grafico(context),
-              const SizedBox(height: 16),
-              Container(
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                    color: Theme.of(context).colorScheme.primaryContainer,
-                    borderRadius: BorderRadius.circular(20)),
-                child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text('Resumen de la semana',
-                          style: TextStyle(fontWeight: FontWeight.w600)),
-                      const SizedBox(height: 6),
-                      Text(controller.resumen.value),
-                    ]),
+      body: ref.watch(semanaProvider).when(
+            skipLoadingOnReload: true,
+            loading: () => const Center(child: CircularProgressIndicator()),
+            error: (e, _) => Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Text('No se pudo cargar la semana: $e',
+                    textAlign: TextAlign.center),
               ),
-              const SizedBox(height: 16),
-              ...controller.registros.map((r) => ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    title: Text(r.nombrePlato ?? ''),
-                    subtitle: Text(
-                        DateFormat("EEE d, HH:mm", 'es').format(r.fechaHora)),
-                    trailing: Text('${r.kcalTotal} kcal'),
-                  )),
-            ],
-          )),
+            ),
+            data: (semana) {
+              if (semana == null) return const SizedBox.shrink();
+              return ListView(
+                padding: const EdgeInsets.all(20),
+                children: [
+                  _grafico(context, semana),
+                  const SizedBox(height: 16),
+                  Container(
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                        color: Theme.of(context).colorScheme.primaryContainer,
+                        borderRadius: BorderRadius.circular(20)),
+                    child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text('Resumen de la semana',
+                              style: TextStyle(fontWeight: FontWeight.w600)),
+                          const SizedBox(height: 6),
+                          Text(semana.resumen),
+                        ]),
+                  ),
+                  const SizedBox(height: 16),
+                  ...semana.registros.map((r) => ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        onTap: r.id == null
+                            ? null
+                            : () => Navigator.of(context)
+                                .pushNamed(Routes.detalle, arguments: r.id),
+                        title: Text(r.nombrePlato ?? ''),
+                        subtitle: Text(
+                            '${DateFormat("EEE d, HH:mm", 'es').format(r.fechaHora)} · ${r.tipoComida}'),
+                        trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+                          Text('${r.kcalTotal} kcal'),
+                          const Icon(Icons.chevron_right_rounded),
+                        ]),
+                      )),
+                ],
+              );
+            },
+          ),
     );
   }
 
   /// Barras simples por día (sin librerías externas).
-  Widget _grafico(BuildContext context) {
-    final dias = controller.kcalPorDia.entries.toList();
+  Widget _grafico(BuildContext context, ResumenSemana semana) {
+    final dias = semana.kcalPorDia.entries.toList();
     final colores = Theme.of(context).colorScheme;
-    final maximo = [controller.meta.value, ...dias.map((e) => e.value)]
+    final maximo = [semana.meta, ...dias.map((e) => e.value)]
         .reduce((a, b) => a > b ? a : b);
     return Card(
       child: Padding(
@@ -58,7 +80,7 @@ class HistorialView extends GetView<HistorialController> {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: dias.map((e) {
               final alto = maximo == 0 ? 0.0 : e.value / maximo * 120;
-              final pasado = e.value > controller.meta.value;
+              final pasado = e.value > semana.meta;
               return Expanded(
                 child:
                     Column(mainAxisAlignment: MainAxisAlignment.end, children: [

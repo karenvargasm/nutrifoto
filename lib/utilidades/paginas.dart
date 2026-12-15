@@ -1,37 +1,30 @@
-import 'package:get/get.dart';
-import 'package:nutrifoto/controladores/escaneo_binding.dart';
-import 'package:nutrifoto/controladores/menu_principal_controller.dart';
-import 'package:nutrifoto/controladores/login_binding.dart';
-import 'package:nutrifoto/controladores/onboarding_binding.dart';
+import 'package:flutter/material.dart';
+
 import 'package:nutrifoto/menu.dart';
+import 'package:nutrifoto/screens/detalle_comida_view.dart';
 import 'package:nutrifoto/screens/escaneo_view.dart';
 import 'package:nutrifoto/screens/login_view.dart';
 import 'package:nutrifoto/screens/onboarding_view.dart';
 import 'package:nutrifoto/utilidades/rutas.dart';
 
-/// Cada pantalla tiene su Binding: GetX crea el controlador al entrar y lo libera al salir.
+/// Pantallas de la app. Riverpod maneja el estado; el Navigator, la navegación.
 class AppPages {
-  static final pages = <GetPage>[
-    GetPage(
-      name: Routes.login,
-      page: () => const LoginView(),
-      binding: LoginBinding(),
-      transition: Transition.fadeIn,
-    ),
-    GetPage(
-        name: Routes.onboarding,
-        page: () => const OnboardingView(),
-        binding: OnboardingBinding(),
-        transition: Transition.rightToLeft),
-    GetPage(
-        name: Routes.menu,
-        page: () => const MenuPrincipal(),
-        binding: MenuPrincipalBinding()),
-    GetPage(
-      name: Routes.escaneo,
-      page: () => const EscaneoView(),
-      binding: EscaneoBinding(),
-      transition: Transition.downToUp,
-    ),
-  ];
+  static final Map<String, WidgetBuilder> rutas = {
+    Routes.login: (_) => const LoginView(),
+    Routes.onboarding: (_) => const OnboardingView(),
+    Routes.menu: (_) => const MenuPrincipal(),
+    Routes.escaneo: (_) => const EscaneoView(),
+  };
+
+  /// Rutas que reciben argumentos.
+  static Route<dynamic>? generar(RouteSettings settings) {
+    final id = settings.arguments;
+    if (settings.name == Routes.detalle && id is int) {
+      return MaterialPageRoute(
+        settings: settings,
+        builder: (_) => DetalleComidaView(registroId: id),
+      );
+    }
+    return null;
+  }
 }

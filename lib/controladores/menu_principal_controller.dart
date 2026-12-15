@@ -1,26 +1,12 @@
-import 'package:get/get.dart';
-import 'package:nutrifoto/controladores/catalogo_controller.dart';
-import 'package:nutrifoto/controladores/historial_controller.dart';
-import 'package:nutrifoto/controladores/home_controller.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// Controla la pestaña activa del menú principal.
-class MenuPrincipalController extends GetxController {
-  final indice = 0.obs;
-
-  void cambiar(int i) {
-    indice.value = i;
-    if (i == 0) Get.find<HomeController>().cargar();
-    if (i == 2) Get.find<HistorialController>().cargar();
-  }
-}
-
-/// Registra los controladores de las 3 pestañas del menú.
-class MenuPrincipalBinding extends Bindings {
+/// Pestaña activa del menú principal: 0 = Inicio, 1 = Semana.
+class PestanaNotifier extends Notifier<int> {
   @override
-  void dependencies() {
-    Get.lazyPut(() => MenuPrincipalController());
-    Get.lazyPut(() => HomeController());
-    Get.lazyPut(() => CatalogoController());
-    Get.lazyPut(() => HistorialController());
-  }
+  int build() => 0;
+
+  void cambiar(int indice) => state = indice;
 }
+
+final pestanaProvider =
+    NotifierProvider<PestanaNotifier, int>(PestanaNotifier.new);
