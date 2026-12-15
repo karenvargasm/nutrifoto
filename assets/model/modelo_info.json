@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-02T21:18:34",
+  "generado": "2026-12-14T21:17:18",
   "entrada": [
     1,
     224,
@@ -8,21 +8,46 @@
   ],
   "tipo_entrada": "float32",
   "normalizacion": "ninguna: enviar píxeles RGB 0-255 (el modelo normaliza adentro)",
-  "salida": "softmax de 7 clases, en el orden de labels.txt",
-  "precision_test_top1": 0.7917,
-  "precision_test_top3": 0.8958,
-  "fotos": {
-    "train": 219,
-    "val": 48,
-    "test": 48
+  "salida": "softmax de 14 clases, en el orden de labels.txt",
+  "metodo": "MobileNetV2 congelada + capa final entrenada con 15 vistas aumentadas por foto (C_aumento_norm)",
+  "red_base": "MobileNetV2 tomada del modelo guardado nutrifoto_mobilenet.keras (sin internet)",
+  "evaluacion": "validación cruzada de 5 pliegues agrupando fotos casi idénticas",
+  "precision_cv_top1": 0.8077,
+  "precision_cv_top3": 0.9288,
+  "fotos": 520,
+  "fotos_por_clase": {
+    "saltena": 87,
+    "silpancho": 48,
+    "pique_macho": 37,
+    "sopa_mani": 16,
+    "chairo": 16,
+    "fricase": 14,
+    "majadito": 61,
+    "sajta": 17,
+    "anticucho": 52,
+    "charquekan": 45,
+    "papa_rellena": 28,
+    "api_pastel": 13,
+    "pollo_broaster": 21,
+    "ensalada": 65
   },
   "clases": [
     "saltena",
     "silpancho",
     "pique_macho",
+    "sopa_mani",
+    "chairo",
+    "fricase",
     "majadito",
+    "sajta",
     "anticucho",
     "charquekan",
+    "papa_rellena",
+    "api_pastel",
+    "pollo_broaster",
     "ensalada"
-  ]
+  ],
+  "clases_excluidas": {
+    "tucumana": 2
+  }
 }

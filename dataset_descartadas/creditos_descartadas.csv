@@ -142,7 +142,6 @@ dataset/sajta/commons_0005_f81875.jpg,sajta,commons,https://commons.wikimedia.or
 dataset/sajta/commons_0006_5f0c36.jpg,sajta,commons,https://commons.wikimedia.org/wiki/File:Sajta_Sorate%C3%B1o_2.jpg,CC BY-SA 4.0,Zenobia Quito
 dataset/sajta/commons_0007_482dc5.jpg,sajta,commons,https://commons.wikimedia.org/wiki/File:Sajta_Sorate%C3%B1o_3.jpg,CC BY-SA 4.0,Zenobia Quito
 dataset/sajta/commons_0008_07a230.jpg,sajta,commons,https://commons.wikimedia.org/wiki/File:Sajta_Sorate%C3%B1o_4.jpg,CC BY-SA 4.0,Zenobia Quito
-dataset/sajta/commons_0009_7b2da5.jpg,sajta,commons,https://commons.wikimedia.org/wiki/File:Sajta_de_Pollo.png,CC BY-SA 4.0,WILLMA CONSUELO CARRILLO ALBERTO
 dataset/sajta/commons_0017_f0ff73.jpg,sajta,commons,https://commons.wikimedia.org/wiki/File:Atts.Inc_Efficieny_Integrated.jpg,CC0,Attsinc.27
 dataset/sajta/commons_0018_eb702a.jpg,sajta,commons,https://commons.wikimedia.org/wiki/File:B2B_SaaS_AI_Visibility.webp,CC0,Gravton.ai1
 dataset/sajta/commons_0019_3dfa59.jpg,sajta,commons,https://commons.wikimedia.org/wiki/File:Bride_in_luxury_gown_on_grand_staircase_rear_view_-_Dejan_Nikoli%C4%87.jpg,CC BY-SA 4.0,Fotografkrusevac
@@ -208,7 +207,6 @@ dataset/papa_rellena/commons_0002_456326.jpg,papa_rellena,commons,https://common
 dataset/papa_rellena/commons_0005_bef4be.jpg,papa_rellena,commons,https://commons.wikimedia.org/wiki/File:2020-02-14_Papas_rellenas.jpg,CC BY-SA 4.0,MiguelAlanCS
 dataset/papa_rellena/commons_0010_153a24.jpg,papa_rellena,commons,https://commons.wikimedia.org/wiki/File:Papas_rellenas_crudas.jpg,CC BY-SA 4.0,MiguelAlanCS
 dataset/api_pastel/commons_0009_48f548.jpg,api_pastel,commons,https://commons.wikimedia.org/wiki/File:Mercado_Lanza;_Venta_de_Api%27s_La_Paz_Bolivia.jpg,CC BY-SA 4.0,Alcyz
-dataset/api_pastel/commons_0010_2ada74.jpg,api_pastel,commons,https://commons.wikimedia.org/wiki/File:Preparaci%C3%B3n_de_API_en_Tilcara_2021.jpg,CC BY-SA 4.0,César Pérez
 dataset/pollo_broaster/commons_0000_5db997.jpg,pollo_broaster,commons,https://commons.wikimedia.org/wiki/File:Papas_fritas_caseras_y_nuggets_de_pollo_en_platos_con_papel_madera.jpg,CC BY-SA 3.0,Horacio Cambeiro
 dataset/pollo_broaster/commons_0001_78756d.jpg,pollo_broaster,commons,"https://commons.wikimedia.org/wiki/File:S%C3%A1ndwich_de_pollo,_hamburguesa_de_carne_cl%C3%A1sica_argentina_y_porci%C3%B3n_de_papas_fritas_en_primer_plano.jpg",CC BY-SA 3.0,Horacio Cambeiro
 dataset/pollo_broaster/commons_0002_27eda7.jpg,pollo_broaster,commons,"https://commons.wikimedia.org/wiki/File:2021-05-29_08_49_13_French_fries_from_Kentucky_Fried_Chicken_in_Rochelle_Park_Township,_Bergen_County,_New_Jersey.jpg",CC BY-SA 4.0,Famartin
@@ -236,16 +234,6 @@ dataset/ensalada/commons_0021_4308d4.jpg,ensalada,commons,https://commons.wikime
 dataset/ensalada/commons_0022_52cf07.jpg,ensalada,commons,"https://commons.wikimedia.org/wiki/File:Lunch_plate_-_plain_rice,_veg_dal,_mixed_vegetable_fry,_paneer_butter_masala,_salad,_green_chili_and_a_gulap_jamun.jpg",CC BY-SA 4.0,AjayDas
 dataset/ensalada/commons_0027_d516de.jpg,ensalada,commons,https://commons.wikimedia.org/wiki/File:Mixed_plate_with_various_meals_and_salads.jpg,CC BY-SA 4.0,최광모
 dataset/anticucho/commons_0027_f6f1b9.jpg,anticucho,commons,https://commons.wikimedia.org/wiki/File:Cochabamba_-_Bolivia_-_Salay_dancers_eating_anticuchos.jpg,CC BY-SA 4.0,Guillotinado
-dataset_descartadas/api_pastel/commons_0000_25b8d2.jpg,api_pastel,commons,https://commons.wikimedia.org/wiki/File:Api_con_bu%C3%B1uelos.jpg,CC BY-SA 4.0,Jhumeluvi
-dataset_descartadas/api_pastel/commons_0001_f77400.jpg,api_pastel,commons,"https://commons.wikimedia.org/wiki/File:Api_con_cachangas,_Per%C3%BA.webp",CC BY-SA 4.0,https://www.kahloseyes.com/single-post/cachangas-con-api-a-simple-and-super-satisfying-breakfast
-dataset_descartadas/api_pastel/commons_0003_faffcb.jpg,api_pastel,commons,https://commons.wikimedia.org/wiki/File:Api_de_ma%C3%ADz_morado.jpg,CC BY-SA 4.0,Patito silvestre
-dataset_descartadas/api_pastel/commons_0004_d1a1c4.jpg,api_pastel,commons,https://commons.wikimedia.org/wiki/File:Api_mixto.jpg,CC BY-SA 4.0,Patito silvestre
-dataset_descartadas/api_pastel/commons_0005_16ffdb.jpg,api_pastel,commons,https://commons.wikimedia.org/wiki/File:Api_morado.jpg,CC BY-SA 4.0,Gabby Notta
-dataset_descartadas/api_pastel/commons_0006_2c6ae7.jpg,api_pastel,commons,https://commons.wikimedia.org/wiki/File:Api_y_Tojori.jpg,CC BY-SA 4.0,Q'orikenti
-dataset_descartadas/api_pastel/commons_0007_15b8ed.jpg,api_pastel,commons,https://commons.wikimedia.org/wiki/File:Api_y_bu%C3%B1uelos.jpg,CC BY-SA 4.0,Jhumeluvi
-dataset_descartadas/api_pastel/commons_0008_57b115.jpg,api_pastel,commons,"https://commons.wikimedia.org/wiki/File:Home_made_api_morado,_La_Paz.jpg",CC BY 4.0,Adamboluu
 dataset_descartadas/pollo_broaster/commons_0003_42d9db.jpg,pollo_broaster,commons,https://commons.wikimedia.org/wiki/File:A_Fried_Chicken_wings_and_Fried_Octopus_Circles_and_Fried_French_Fries_and_Fried_Shrimps_with_Mushroom_Toasts_from_Pizza_Hut_Shenzhen.jpg,CC BY-SA 4.0,Peachyeung316
 dataset_descartadas/pollo_broaster/commons_0004_317d8e.jpg,pollo_broaster,commons,"https://commons.wikimedia.org/wiki/File:Boneless_Fried_Chicken_and_French_Fries,_Nov_2025.jpg",CC BY-SA 4.0,Ralff Nestor Nacor
-dataset_descartadas/pollo_broaster/commons_0015_ae93f2.jpg,pollo_broaster,commons,https://commons.wikimedia.org/wiki/File:Korean_fried_chicken_240206.jpg,CC0,Startandstar
-dataset_descartadas/pollo_broaster/commons_0022_bed4d0.jpg,pollo_broaster,commons,https://commons.wikimedia.org/wiki/File:Yangnyeom_Chicken_Korean_fried_chicken.jpg,CC0,Startandstar
-dataset_descartadas/api_pastel/commons_0010_ca9841.jpg,api_pastel,commons,https://commons.wikimedia.org/wiki/File:Api_morado_con_lisa_quesillo_y_oca.jpg,CC BY-SA 4.0,Búho Turquesa
+dataset_descartadas/pollo_broaster/commons_0009_b0541d.jpg,pollo_broaster,flickr,https://www.flickr.com/photos/7475921@N05/4298760128,CC BY-SA 2.0,chucka_nc

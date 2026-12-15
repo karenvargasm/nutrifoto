@@ -1,0 +1,49 @@
+NutriFoto - validación cruzada 5 pliegues (2026-12-14 21:17)
+Configuración elegida: C_aumento_norm. Cada foto se evaluó sin haberla visto al entrenar;
+las fotos casi idénticas se mantuvieron siempre en el mismo pliegue.
+Precisión top-1: 80.8% | top-3: 92.9% | 520 fotos, 14 clases
+
+Con umbral de confianza (la app pide confirmar por debajo):
+  confianza >= 40%: acierta 90.0% en el 81% de las fotos
+  confianza >= 60%: acierta 97.7% en el 58% de las fotos
+  confianza >= 80%: acierta 100.0% en el 37% de las fotos
+
+clase            precision  recall  fotos
+saltena              89.5%   97.7%     87
+silpancho            80.0%   91.7%     48
+pique_macho          66.7%   75.7%     37
+sopa_mani            62.5%   62.5%     16
+chairo               53.3%   50.0%     16
+fricase              75.0%   64.3%     14
+majadito             92.7%   83.6%     61
+sajta                58.3%   41.2%     17
+anticucho            84.6%   84.6%     52
+charquekan           87.8%   80.0%     45
+papa_rellena         66.7%   50.0%     28
+api_pastel           83.3%   76.9%     13
+pollo_broaster       86.4%   90.5%     21
+ensalada             78.6%   84.6%     65
+
+Matriz de confusión (fila = real, columna = predicha):
+                   0   1   2   3   4   5   6   7   8   9  10  11  12  13
+ 0 saltena        85   0   0   0   0   0   0   0   0   1   1   0   0   0
+ 1 silpancho       0  44   2   0   1   0   0   0   0   0   0   0   0   1
+ 2 pique_macho     0   0  28   0   0   0   0   0   0   1   1   0   0   7
+ 3 sopa_mani       1   0   1  10   1   0   1   1   0   0   1   0   0   0
+ 4 chairo          1   0   1   2   8   1   0   0   0   0   0   1   0   2
+ 5 fricase         0   0   0   0   2   9   0   0   0   0   2   0   1   0
+ 6 majadito        0   5   0   0   0   0  51   1   1   1   1   0   0   1
+ 7 sajta           1   1   3   1   0   0   0   7   2   1   0   0   0   1
+ 8 anticucho       1   3   0   0   1   0   0   1  44   0   0   0   1   1
+ 9 charquekan      0   0   0   0   1   1   3   0   3  36   0   0   0   1
+10 papa_rellena    5   2   0   1   1   0   0   1   0   1  14   1   1   1
+11 api_pastel      1   0   0   0   0   1   0   0   0   0   1  10   0   0
+12 pollo_broaster   0   0   0   0   0   0   0   1   1   0   0   0  19   0
+13 ensalada        0   0   7   2   0   0   0   0   1   0   0   0   0  55
+
+Comparación de configuraciones (top-1 / F1 promedio por clase):
+  A_sin_aumento    78.8% / 0.712
+  B_aumento        79.8% / 0.737
+  C_aumento_norm   80.8% / 0.746
+
+Clases que el modelo todavía NO reconoce (menos de 10 fotos): tucumana (2)

@@ -385,10 +385,139 @@ dataset/papa_rellena/commons_0008_8bfe8d.jpg,papa_rellena,commons,https://common
 dataset/api_pastel/commons_0009_76e838.jpg,api_pastel,commons,https://commons.wikimedia.org/wiki/File:Api_con_pastel.jpg,CC BY-SA 4.0,Caleidoscopic
 dataset/chairo/commons_0038_36f617.jpg,chairo,commons,https://commons.wikimedia.org/wiki/File:Chairo.jpg,CC BY-SA 4.0,Eliseo Mamani Tumiri
 dataset/papa_rellena/commons_0010_b9bc72.jpg,papa_rellena,commons,https://commons.wikimedia.org/wiki/File:Peru_PapasRellenas2.jpg,CC BY-SA 3.0,Håkan Svensson (Xauxa)
-dataset/pollo_broaster/commons_0009_b0541d.jpg,pollo_broaster,flickr,https://www.flickr.com/photos/7475921@N05/4298760128,CC BY-SA 2.0,chucka_nc
 dataset/pollo_broaster/commons_0010_d2c8d2.jpg,pollo_broaster,commons,https://commons.wikimedia.org/wiki/File:Broasted_Chicken_and_Rice%2C.jpg,CC0 1.0,The Bangsawan
 dataset/pollo_broaster/commons_0011_e56c9b.jpg,pollo_broaster,commons,https://commons.wikimedia.org/wiki/File:Broasted-chicken-01.jpg,CC BY-SA 2.0,Jason Lam
 dataset/pollo_broaster/commons_0012_4b6380.jpg,pollo_broaster,flickr,https://www.flickr.com/photos/28874293@N07/5220753276,CC BY 2.0,Jacobs - Creative Bees
 dataset/pollo_broaster/commons_0013_581a57.jpg,pollo_broaster,commons,https://commons.wikimedia.org/wiki/File:Al_Baik_broast_chicken_meal.jpg,CC BY 2.0,Efren Rodriguez
 dataset/papa_rellena/flickr_0010_63a29d.jpg,papa_rellena,flickr,https://www.flickr.com/photos/41488773@N00/5514548018,CC BY 2.0,robertluna3
 dataset/papa_rellena/flickr_0011_6d5e09.jpg,papa_rellena,flickr,https://www.flickr.com/photos/44124390755@N01/1969886869,CC BY-SA 2.0,anarchivist
+dataset/api_pastel/commons_0000_25b8d2.jpg,api_pastel,commons,https://commons.wikimedia.org/wiki/File:Api_con_bu%C3%B1uelos.jpg,CC BY-SA 4.0,Jhumeluvi
+dataset/api_pastel/commons_0001_f77400.jpg,api_pastel,commons,"https://commons.wikimedia.org/wiki/File:Api_con_cachangas,_Per%C3%BA.webp",CC BY-SA 4.0,https://www.kahloseyes.com/single-post/cachangas-con-api-a-simple-and-super-satisfying-breakfast
+dataset/api_pastel/commons_0003_faffcb.jpg,api_pastel,commons,https://commons.wikimedia.org/wiki/File:Api_de_ma%C3%ADz_morado.jpg,CC BY-SA 4.0,Patito silvestre
+dataset/api_pastel/commons_0004_d1a1c4.jpg,api_pastel,commons,https://commons.wikimedia.org/wiki/File:Api_mixto.jpg,CC BY-SA 4.0,Patito silvestre
+dataset/api_pastel/commons_0005_16ffdb.jpg,api_pastel,commons,https://commons.wikimedia.org/wiki/File:Api_morado.jpg,CC BY-SA 4.0,Gabby Notta
+dataset/api_pastel/commons_0006_2c6ae7.jpg,api_pastel,commons,https://commons.wikimedia.org/wiki/File:Api_y_Tojori.jpg,CC BY-SA 4.0,Q'orikenti
+dataset/api_pastel/commons_0007_15b8ed.jpg,api_pastel,commons,https://commons.wikimedia.org/wiki/File:Api_y_bu%C3%B1uelos.jpg,CC BY-SA 4.0,Jhumeluvi
+dataset/api_pastel/commons_0008_57b115.jpg,api_pastel,commons,"https://commons.wikimedia.org/wiki/File:Home_made_api_morado,_La_Paz.jpg",CC BY 4.0,Adamboluu
+dataset/api_pastel/commons_0010_2ada74.jpg,api_pastel,commons,https://commons.wikimedia.org/wiki/File:Preparaci%C3%B3n_de_API_en_Tilcara_2021.jpg,CC BY-SA 4.0,César Pérez
+dataset/api_pastel/commons_0010_ca9841.jpg,api_pastel,commons,https://commons.wikimedia.org/wiki/File:Api_morado_con_lisa_quesillo_y_oca.jpg,CC BY-SA 4.0,Búho Turquesa
+dataset/sajta/commons_0009_7b2da5.jpg,sajta,commons,https://commons.wikimedia.org/wiki/File:Sajta_de_Pollo.png,CC BY-SA 4.0,WILLMA CONSUELO CARRILLO ALBERTO
+dataset/pollo_broaster/commons_0015_ae93f2.jpg,pollo_broaster,commons,https://commons.wikimedia.org/wiki/File:Korean_fried_chicken_240206.jpg,CC0,Startandstar
+dataset/pollo_broaster/commons_0022_bed4d0.jpg,pollo_broaster,commons,https://commons.wikimedia.org/wiki/File:Yangnyeom_Chicken_Korean_fried_chicken.jpg,CC0,Startandstar
+dataset/sajta/openverse_0000_4ebc43.jpg,sajta,openverse/wikimedia,https://commons.wikimedia.org/w/index.php?curid=105215032,by-sa 4.0,Zenobia Quito
+dataset/sajta/openverse_0001_5cd68a.jpg,sajta,openverse/wikimedia,https://commons.wikimedia.org/w/index.php?curid=105269452,by-sa 4.0,R Iván Mamani Cachi Comida-Boliviana
+dataset/sajta/openverse_0002_e642cc.jpg,sajta,openverse/wikimedia,https://commons.wikimedia.org/w/index.php?curid=105215022,by-sa 4.0,Zenobia Quito
+dataset/papa_rellena/openverse_0000_02dc2f.jpg,papa_rellena,openverse/flickr,https://www.flickr.com/photos/22722986@N08/5472358718,by-sa 2.0,balise42
+dataset/papa_rellena/openverse_0001_07d551.jpg,papa_rellena,openverse/flickr,https://www.flickr.com/photos/86725020@N00/13156675333,by-nc-nd 2.0,Ian Carvell
+dataset/papa_rellena/openverse_0002_0d00d6.jpg,papa_rellena,openverse/flickr,https://www.flickr.com/photos/92688602@N00/15451306616,by-sa 2.0,larry_pieniazek
+dataset/papa_rellena/openverse_0003_323c6b.jpg,papa_rellena,openverse/flickr,https://www.flickr.com/photos/86227611@N00/4756415535,by 2.0,manda_wong
+dataset/papa_rellena/openverse_0004_4b17a0.jpg,papa_rellena,openverse/flickr,https://www.flickr.com/photos/32400437@N07/8572701065,by-nc-nd 2.0,mmmyoso
+dataset/papa_rellena/openverse_0005_696529.jpg,papa_rellena,openverse/flickr,https://www.flickr.com/photos/32400437@N07/8572700879,by-nc-nd 2.0,mmmyoso
+dataset/papa_rellena/openverse_0006_6e29d7.jpg,papa_rellena,openverse/flickr,https://www.flickr.com/photos/32400437@N07/8085124708,by-nc-nd 2.0,mmmyoso
+dataset/papa_rellena/openverse_0007_81993e.jpg,papa_rellena,openverse/flickr,https://www.flickr.com/photos/32400437@N07/32489744637,by-nc-nd 2.0,mmmyoso
+dataset/papa_rellena/openverse_0008_92f340.jpg,papa_rellena,openverse/flickr,https://www.flickr.com/photos/50048708@N00/4172788759,by-nc-nd 2.0,Teresa Stanton
+dataset/papa_rellena/openverse_0009_935683.jpg,papa_rellena,openverse/flickr,https://www.flickr.com/photos/31817492@N00/29015661893,by 2.0,tacowitte
+dataset/papa_rellena/openverse_0010_95fb24.jpg,papa_rellena,openverse/flickr,https://www.flickr.com/photos/25142357@N08/4673082699,by-nc-sa 2.0,wonggawei
+dataset/papa_rellena/openverse_0011_a162d8.jpg,papa_rellena,openverse/flickr,https://www.flickr.com/photos/32400437@N07/8140600526,by-nc-nd 2.0,mmmyoso
+dataset/papa_rellena/openverse_0012_a1816f.jpg,papa_rellena,openverse/flickr,https://www.flickr.com/photos/68516612@N00/207277135,by-nc-sa 2.0,noway
+dataset/papa_rellena/openverse_0013_b0dcd7.jpg,papa_rellena,openverse/flickr,https://www.flickr.com/photos/10190604@N06/6553385219,by-nc 2.0,Travel Aficionado
+dataset/papa_rellena/openverse_0014_e0053b.jpg,papa_rellena,openverse/flickr,https://www.flickr.com/photos/57085156@N00/5726854148,by-nc 2.0,yuichi.sakuraba
+dataset/papa_rellena/openverse_0015_eb65af.jpg,papa_rellena,openverse/flickr,https://www.flickr.com/photos/32400437@N07/13751839884,by-nc-nd 2.0,mmmyoso
+dataset/chairo/openverse_0000_1ddb4c.jpg,chairo,openverse/flickr,https://www.flickr.com/photos/67312912@N06/24272869628,by-nc-sa 2.0,APEGA Sociedad Peruana de Gastronomía
+dataset/chairo/openverse_0001_2e6bc8.jpg,chairo,openverse/wikimedia,https://commons.wikimedia.org/w/index.php?curid=139917246,by-sa 4.0,Casi metro y medio
+dataset/chairo/openverse_0002_36efc4.jpg,chairo,openverse/wikimedia,https://commons.wikimedia.org/w/index.php?curid=105097982,by-sa 4.0,Pivercarrasco
+dataset/chairo/openverse_0003_ca3e2e.jpg,chairo,openverse/wikimedia,https://commons.wikimedia.org/w/index.php?curid=105327213,by-sa 4.0,Gaby Leidy Huarachi Mamani
+dataset/api_pastel/openverse_0000_7ba86d.jpg,api_pastel,openverse/flickr,https://www.flickr.com/photos/86725020@N00/13168921053,by-nc-nd 2.0,Ian Carvell
+dataset/pollo_broaster/openverse_0000_18191f.jpg,pollo_broaster,openverse/flickr,https://www.flickr.com/photos/7791881@N04/4984615331,by-nc 2.0,D.Clow - Maryland
+dataset/pollo_broaster/openverse_0001_44b5c8.jpg,pollo_broaster,openverse/flickr,https://www.flickr.com/photos/83886716@N00/10460093774,by 2.0,larryjh1234
+dataset/pollo_broaster/openverse_0002_88753f.jpg,pollo_broaster,openverse/flickr,https://www.flickr.com/photos/83886716@N00/10460096806,by 2.0,larryjh1234
+dataset/pollo_broaster/openverse_0003_9692cc.jpg,pollo_broaster,openverse/flickr,https://www.flickr.com/photos/65327964@N00/5480856451,by-nc-nd 2.0,Mark & Andrea Busse
+dataset/pollo_broaster/openverse_0004_a53be0.jpg,pollo_broaster,openverse/flickr,https://www.flickr.com/photos/36348578@N00/13341885103,by-nc-sa 2.0,jeffcutler
+dataset/pollo_broaster/openverse_0005_b75ce5.jpg,pollo_broaster,openverse/flickr,https://www.flickr.com/photos/83886716@N00/10460107305,by 2.0,larryjh1234
+dataset/pollo_broaster/openverse_0006_b89c50.jpg,pollo_broaster,openverse/flickr,https://www.flickr.com/photos/7791881@N04/4985217774,by-nc 2.0,D.Clow - Maryland
+dataset/pollo_broaster/openverse_0007_c307f0.jpg,pollo_broaster,openverse/flickr,https://www.flickr.com/photos/83886716@N00/10460076474,by 2.0,larryjh1234
+dataset/pollo_broaster/openverse_0008_c856b8.jpg,pollo_broaster,openverse/flickr,https://www.flickr.com/photos/83886716@N00/10460085996,by 2.0,larryjh1234
+dataset/pollo_broaster/openverse_0009_cba271.jpg,pollo_broaster,openverse/flickr,https://www.flickr.com/photos/83886716@N00/10460104145,by 2.0,larryjh1234
+dataset/pollo_broaster/openverse_0010_dd62c8.jpg,pollo_broaster,openverse/flickr,https://www.flickr.com/photos/83886716@N00/10460078746,by 2.0,larryjh1234
+dataset/sopa_mani/openverse_0000_8a9e37.jpg,sopa_mani,openverse/flickr,https://www.flickr.com/photos/8105696@N05/14427707614,by 2.0,jimcintosh
+dataset/sopa_mani/openverse_0001_e9c093.jpg,sopa_mani,openverse/wikimedia,https://commons.wikimedia.org/w/index.php?curid=104830690,by-sa 4.0,Restaurant Potokos
+dataset/charquekan/openverse_0000_5ea501.jpg,charquekan,openverse/wikimedia,https://commons.wikimedia.org/w/index.php?curid=105216861,by-sa 4.0,Yuliettt3
+dataset/charquekan/openverse_0001_6175fd.jpg,charquekan,openverse/flickr,https://www.flickr.com/photos/123321176@N06/14339510746,by-nc-sa 2.0,projetoalternativa
+dataset/charquekan/openverse_0002_9bbced.jpg,charquekan,openverse/wikimedia,https://commons.wikimedia.org/w/index.php?curid=136715878,by-sa 4.0,Wawitasny7
+dataset/anticucho/openverse_0000_1990a9.jpg,anticucho,openverse/flickr,https://www.flickr.com/photos/55498224@N06/5449483992,by-nc-nd 2.0,MediaCookery.com
+dataset/anticucho/openverse_0001_1ae2bb.jpg,anticucho,openverse/flickr,https://www.flickr.com/photos/35034346243@N01/199939195,by-sa 2.0,stu_spivack
+dataset/anticucho/openverse_0002_225d55.jpg,anticucho,openverse/flickr,https://www.flickr.com/photos/46602640@N00/11192126425,by-nc 2.0,LexnGer
+dataset/anticucho/openverse_0003_27e65e.jpg,anticucho,openverse/flickr,https://www.flickr.com/photos/67312912@N06/9718186795,by-nc-sa 2.0,APEGA Sociedad Peruana de Gastronomía
+dataset/anticucho/openverse_0004_373b2d.jpg,anticucho,openverse/flickr,https://www.flickr.com/photos/40726522@N02/8563504380,by-nc-nd 2.0,powerplantop
+dataset/anticucho/openverse_0005_4976ea.jpg,anticucho,openverse/flickr,https://www.flickr.com/photos/98532895@N00/2206544920,by-nc-sa 2.0,Postlatino
+dataset/anticucho/openverse_0006_4d2b37.jpg,anticucho,openverse/flickr,https://www.flickr.com/photos/46602640@N00/11192165096,by-nc 2.0,LexnGer
+dataset/anticucho/openverse_0007_54082a.jpg,anticucho,openverse/flickr,https://www.flickr.com/photos/17685981@N03/3152927770,by-nc-nd 2.0,CHIMI FOTOS
+dataset/anticucho/openverse_0008_636dfa.jpg,anticucho,openverse/flickr,https://www.flickr.com/photos/41497284@N00/981775235,by-sa 2.0,Veronique Debord
+dataset/anticucho/openverse_0009_66c867.jpg,anticucho,openverse/flickr,https://www.flickr.com/photos/44124369279@N01/4052753,by-nc 2.0,morrissey
+dataset/anticucho/openverse_0010_6a46d6.jpg,anticucho,openverse/flickr,https://www.flickr.com/photos/36176156@N00/7981395066,by-nc-sa 2.0,queenkv
+dataset/anticucho/openverse_0011_706056.jpg,anticucho,openverse/flickr,https://www.flickr.com/photos/46602640@N00/11192165464,by-nc 2.0,LexnGer
+dataset/anticucho/openverse_0012_775278.jpg,anticucho,openverse/flickr,https://www.flickr.com/photos/23890585@N07/3099050875,by-nc-nd 2.0,canelita0306
+dataset/anticucho/openverse_0013_875125.jpg,anticucho,openverse/flickr,https://www.flickr.com/photos/40726522@N02/9430190777,by-nc-nd 2.0,powerplantop
+dataset/anticucho/openverse_0014_98ccf3.jpg,anticucho,openverse/flickr,https://www.flickr.com/photos/46602640@N00/11192273183,by-nc 2.0,LexnGer
+dataset/anticucho/openverse_0015_a043fa.jpg,anticucho,openverse/flickr,https://www.flickr.com/photos/46602640@N00/11192167006,by-nc 2.0,LexnGer
+dataset/anticucho/openverse_0016_b9866d.jpg,anticucho,openverse/flickr,https://www.flickr.com/photos/46602640@N00/11192129495,by-nc 2.0,LexnGer
+dataset/anticucho/openverse_0017_bf4d63.jpg,anticucho,openverse/flickr,https://www.flickr.com/photos/46602640@N00/11192165804,by-nc 2.0,LexnGer
+dataset/anticucho/openverse_0018_c8e64b.jpg,anticucho,openverse/flickr,https://www.flickr.com/photos/46602640@N00/11192168006,by-nc 2.0,LexnGer
+dataset/anticucho/openverse_0019_d5b6a6.jpg,anticucho,openverse/flickr,https://www.flickr.com/photos/46602640@N00/11192161534,by-nc 2.0,LexnGer
+dataset/anticucho/openverse_0020_d7f334.jpg,anticucho,openverse/flickr,https://www.flickr.com/photos/46602640@N00/11192127965,by-nc 2.0,LexnGer
+dataset/anticucho/openverse_0021_de4b05.jpg,anticucho,openverse/flickr,https://www.flickr.com/photos/46602640@N00/11192163134,by-nc 2.0,LexnGer
+dataset/anticucho/openverse_0022_eb66fb.jpg,anticucho,openverse/flickr,https://www.flickr.com/photos/46602640@N00/11192127215,by-nc 2.0,LexnGer
+dataset/anticucho/openverse_0023_ec39f3.jpg,anticucho,openverse/flickr,https://www.flickr.com/photos/46602640@N00/11192162294,by-nc 2.0,LexnGer
+dataset/anticucho/openverse_0024_f8d01c.jpg,anticucho,openverse/flickr,https://www.flickr.com/photos/67312912@N06/15230486142,by-nc-sa 2.0,APEGA Sociedad Peruana de Gastronomía
+dataset/pique_macho/openverse_0000_1b9d41.jpg,pique_macho,openverse/flickr,https://www.flickr.com/photos/14315427@N00/6170857224,by-nc 2.0,fabulousfabs
+dataset/pique_macho/openverse_0001_67191f.jpg,pique_macho,openverse/flickr,https://www.flickr.com/photos/55632069@N02/8056875338,by-nd 2.0,hood.jonathan
+dataset/pique_macho/openverse_0002_7773fd.jpg,pique_macho,openverse/flickr,https://www.flickr.com/photos/37804160@N00/16482088011,by-sa 2.0,SqueakyMarmot
+dataset/pique_macho/openverse_0003_ea6d09.jpg,pique_macho,openverse/wikimedia,https://commons.wikimedia.org/w/index.php?curid=105227860,by-sa 4.0,Jocelyn Abigail Vera
+dataset/silpancho/openverse_0000_4d91b2.jpg,silpancho,openverse/flickr,https://www.flickr.com/photos/11316986@N08/4872320307,by-nc-sa 2.0,Ocumare
+dataset/silpancho/openverse_0001_7c111f.jpg,silpancho,openverse/flickr,https://www.flickr.com/photos/44523343@N00/399368856,by-nc-nd 2.0,Il Primo Uomo
+dataset/silpancho/openverse_0002_a9daf3.jpg,silpancho,openverse/wikimedia,https://commons.wikimedia.org/w/index.php?curid=105304144,by-sa 4.0,Ever Lecoña Hilari
+dataset/majadito/openverse_0000_39f3f8.jpg,majadito,openverse/wikimedia,https://commons.wikimedia.org/wiki/Special:Redirect/page/203756046,by 4.0,ProtoplasmaKid
+dataset/majadito/openverse_0001_5abe6f.jpg,majadito,openverse/flickr,https://www.flickr.com/photos/28109574@N07/15707909454,by 2.0,JanC.Beck
+dataset/majadito/openverse_0002_f70268.jpg,majadito,openverse/wikimedia,https://commons.wikimedia.org/wiki/Special:Redirect/page/203756013,by 4.0,ProtoplasmaKid
+dataset/saltena/openverse_0000_062723.jpg,saltena,openverse/wikimedia,https://commons.wikimedia.org/w/index.php?curid=193190992,by-sa 4.0,KQuhen
+dataset/saltena/openverse_0001_754c01.jpg,saltena,openverse/flickr,https://www.flickr.com/photos/96952704@N00/361524055,by 2.0,Naty Rive
+dataset/ensalada/openverse_0000_05981c.jpg,ensalada,openverse/flickr,https://www.flickr.com/photos/54549113@N00/54475780212,by-sa 2.0,Haydn Blackey
+dataset/ensalada/openverse_0001_0cfc2f.jpg,ensalada,openverse/flickr,https://www.flickr.com/photos/92810457@N08/8692225502,by 2.0,Cafeterías Nebraska
+dataset/ensalada/openverse_0002_0e6bb7.jpg,ensalada,openverse/flickr,https://www.flickr.com/photos/33818912@N00/8449588327,by-nc-nd 2.0,calafellvalo
+dataset/ensalada/openverse_0003_0ece95.jpg,ensalada,openverse/flickr,https://www.flickr.com/photos/54549113@N00/41245309512,by-sa 2.0,Haydn Blackey
+dataset/ensalada/openverse_0004_1024f4.jpg,ensalada,openverse/flickr,https://www.flickr.com/photos/25168691@N06/17825131728,by 2.0,Franco Vannini
+dataset/ensalada/openverse_0005_14394a.jpg,ensalada,openverse/flickr,https://www.flickr.com/photos/93961766@N00/750648406,by-nc 2.0,JUAN-AGUILA
+dataset/ensalada/openverse_0006_1667fe.jpg,ensalada,openverse/flickr,https://www.flickr.com/photos/11949088@N00/441952501,by-nc-nd 2.0,Allan Reyes
+dataset/ensalada/openverse_0007_185ad1.jpg,ensalada,openverse/flickr,https://www.flickr.com/photos/85372618@N00/2128378949,by-nc 2.0,shell belle
+dataset/ensalada/openverse_0008_1c3384.jpg,ensalada,openverse/flickr,https://www.flickr.com/photos/25658898@N00/3428820022,by-sa 2.0,BocaDorada
+dataset/ensalada/openverse_0009_1f4c98.jpg,ensalada,openverse/flickr,https://www.flickr.com/photos/57085156@N00/538396965,by-nc 2.0,yuichi.sakuraba
+dataset/ensalada/openverse_0010_203b4a.jpg,ensalada,openverse/flickr,https://www.flickr.com/photos/51848768@N02/6050725741,by 2.0,Los viajes del Cangrejo
+dataset/ensalada/openverse_0011_272d70.jpg,ensalada,openverse/flickr,https://www.flickr.com/photos/93961766@N00/750648396,by-nc 2.0,JUAN-AGUILA
+dataset/ensalada/openverse_0012_27d64d.jpg,ensalada,openverse/flickr,https://www.flickr.com/photos/35141937@N00/15214063761,by 2.0,Watershed Post
+dataset/ensalada/openverse_0013_2b61cd.jpg,ensalada,openverse/flickr,https://www.flickr.com/photos/24956043@N00/4818465013,by 2.0,katiebordner
+dataset/ensalada/openverse_0014_4d1d32.jpg,ensalada,openverse/flickr,https://www.flickr.com/photos/54549113@N00/33400675033,by-sa 2.0,Haydn Blackey
+dataset/ensalada/openverse_0015_556a38.jpg,ensalada,openverse/flickr,https://www.flickr.com/photos/78145473@N00/5849397572,by-nc-sa 2.0,SOONKS
+dataset/ensalada/openverse_0016_5aa389.jpg,ensalada,openverse/flickr,https://www.flickr.com/photos/41894197861@N01/6301360716,by-sa 2.0,xurde
+dataset/ensalada/openverse_0017_665d3d.jpg,ensalada,openverse/flickr,https://www.flickr.com/photos/57085156@N00/10104143026,by-nc 2.0,yuichi.sakuraba
+dataset/ensalada/openverse_0018_722c09.jpg,ensalada,openverse/flickr,https://www.flickr.com/photos/60872897@N03/5571437735,by-nc-sa 2.0,Kendai Japan Food
+dataset/ensalada/openverse_0019_72d0bd.jpg,ensalada,openverse/flickr,https://www.flickr.com/photos/26528022@N07/14535811334,by-nc-sa 2.0,Pablo Monteagudo
+dataset/ensalada/openverse_0020_73a41b.jpg,ensalada,openverse/flickr,https://www.flickr.com/photos/11949088@N00/392994001,by-nc-nd 2.0,Allan Reyes
+dataset/ensalada/openverse_0021_75c51d.jpg,ensalada,openverse/flickr,https://www.flickr.com/photos/141654141@N07/25670445924,by-sa 2.0,colectivojuanaazurduy
+dataset/ensalada/openverse_0022_7a5969.jpg,ensalada,openverse/flickr,https://www.flickr.com/photos/24956043@N00/4790397979,by 2.0,katiebordner
+dataset/ensalada/openverse_0023_86d1e3.jpg,ensalada,openverse/flickr,https://www.flickr.com/photos/24956043@N00/4809306476,by 2.0,katiebordner
+dataset/ensalada/openverse_0024_8904ca.jpg,ensalada,openverse/flickr,https://www.flickr.com/photos/54549113@N00/14018095181,by-sa 2.0,Haydn Blackey
+dataset/ensalada/openverse_0025_920796.jpg,ensalada,openverse/flickr,https://www.flickr.com/photos/54549113@N00/14090762421,by-sa 2.0,Haydn Blackey
+dataset/ensalada/openverse_0026_98ef8d.jpg,ensalada,openverse/flickr,https://www.flickr.com/photos/54549113@N00/16923621578,by-sa 2.0,Haydn Blackey
+dataset/ensalada/openverse_0027_9cb1fc.jpg,ensalada,openverse/flickr,https://www.flickr.com/photos/54549113@N00/25644617403,by-sa 2.0,Haydn Blackey
+dataset/ensalada/openverse_0028_aa8826.jpg,ensalada,openverse/wikimedia,https://commons.wikimedia.org/w/index.php?curid=147240230,cc0 1.0,Onetwothreeandfour
+dataset/ensalada/openverse_0029_b4bbff.jpg,ensalada,openverse/flickr,https://www.flickr.com/photos/54549113@N00/53633775657,by-sa 2.0,Haydn Blackey
+dataset/ensalada/openverse_0030_b94b55.jpg,ensalada,openverse/flickr,https://www.flickr.com/photos/33818912@N00/14503162141,by-nc-nd 2.0,calafellvalo
+dataset/ensalada/openverse_0031_d94e67.jpg,ensalada,openverse/wikimedia,https://commons.wikimedia.org/w/index.php?curid=20624609,by-sa 3.0,Venta Aurelio
+dataset/ensalada/openverse_0032_e4ba57.jpg,ensalada,openverse/flickr,https://www.flickr.com/photos/62428590@N00/2699281420,by-nc-nd 2.0,msabcmom
+dataset/ensalada/openverse_0033_e60c8d.jpg,ensalada,openverse/flickr,https://www.flickr.com/photos/54549113@N00/47667142252,by-sa 2.0,Haydn Blackey
+dataset/ensalada/openverse_0034_e654c9.jpg,ensalada,openverse/flickr,https://www.flickr.com/photos/57085156@N00/10104124015,by-nc 2.0,yuichi.sakuraba
+dataset/ensalada/openverse_0035_e8ed43.jpg,ensalada,openverse/flickr,https://www.flickr.com/photos/33818912@N00/14505209354,by-nc-nd 2.0,calafellvalo
+dataset/ensalada/openverse_0036_eb1c47.jpg,ensalada,openverse/flickr,https://www.flickr.com/photos/63492545@N00/311367027,by-nc-sa 2.0,escuelahosteleriabenahavis
+dataset/ensalada/openverse_0037_ecc58b.jpg,ensalada,openverse/flickr,https://www.flickr.com/photos/49215102@N00/5700120450,by 2.0,goodiesfirst
+dataset/ensalada/openverse_0038_f19440.jpg,ensalada,openverse/flickr,https://www.flickr.com/photos/57085156@N00/10104115356,by-nc 2.0,yuichi.sakuraba
+dataset/ensalada/openverse_0039_f2a768.jpg,ensalada,openverse/flickr,https://www.flickr.com/photos/54549113@N00/25854186060,by-sa 2.0,Haydn Blackey

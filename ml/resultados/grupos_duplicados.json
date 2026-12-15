@@ -1,0 +1,144 @@
+{
+ "grupo_1": [
+  "dataset/saltena/commons_0027_a9454c.jpg",
+  "dataset/saltena/commons_0028_4b6335.jpg"
+ ],
+ "grupo_2": [
+  "dataset/saltena/commons_0029_5bcada.jpg",
+  "dataset/saltena/commons_0030_62fe6e.jpg"
+ ],
+ "grupo_3": [
+  "dataset/saltena/commons_0033_818223.jpg",
+  "dataset/saltena/commons_0034_c8c413.jpg"
+ ],
+ "grupo_4": [
+  "dataset/saltena/web_0066_732947.jpg",
+  "dataset/saltena/web_0072_8039a8.jpg"
+ ],
+ "grupo_5": [
+  "dataset/silpancho/commons_0009_9334b6.jpg",
+  "dataset/silpancho/openverse_0001_7c111f.jpg"
+ ],
+ "grupo_6": [
+  "dataset/silpancho/commons_0016_00b315.jpg",
+  "dataset/silpancho/commons_0017_3e2b6b.jpg"
+ ],
+ "grupo_7": [
+  "dataset/silpancho/web_0026_984ec4.jpg",
+  "dataset/silpancho/web_0030_e895e3.jpg"
+ ],
+ "grupo_8": [
+  "dataset/silpancho/web_0027_fc827e.jpg",
+  "dataset/silpancho/web_0028_b4c6b4.jpg",
+  "dataset/silpancho/web_0046_58509d.jpg"
+ ],
+ "grupo_9": [
+  "dataset/silpancho/web_0033_430515.jpg",
+  "dataset/silpancho/web_0042_fcd22f.jpg"
+ ],
+ "grupo_10": [
+  "dataset/silpancho/web_0038_00bc9c.jpg",
+  "dataset/silpancho/web_0039_33e283.jpg"
+ ],
+ "grupo_11": [
+  "dataset/pique_macho/commons_0001_338485.jpg",
+  "dataset/pique_macho/openverse_0003_ea6d09.jpg"
+ ],
+ "grupo_12": [
+  "dataset/pique_macho/commons_0005_7d50d7.jpg",
+  "dataset/pique_macho/commons_0010_15a357.jpg",
+  "dataset/pique_macho/commons_0011_e0ab3f.jpg"
+ ],
+ "grupo_13": [
+  "dataset/pique_macho/commons_0024_5c9fea.jpg",
+  "dataset/pique_macho/openverse_0000_1b9d41.jpg"
+ ],
+ "grupo_14": [
+  "dataset/pique_macho/commons_0029_c6dd56.jpg",
+  "dataset/pique_macho/commons_0030_8e6573.jpg"
+ ],
+ "grupo_15": [
+  "dataset/pique_macho/commons_0032_2a3797.jpg",
+  "dataset/pique_macho/commons_0033_0620e8.jpg"
+ ],
+ "grupo_16": [
+  "dataset/sopa_mani/commons_0019_389bc3.jpg",
+  "dataset/sopa_mani/commons_0020_1c5f06.jpg"
+ ],
+ "grupo_17": [
+  "dataset/majadito/commons_0006_df91ed.jpg",
+  "dataset/majadito/web_0030_b89d78.jpg",
+  "dataset/majadito/web_0043_90e38c.jpg"
+ ],
+ "grupo_18": [
+  "dataset/majadito/commons_0010_f6de14.jpg",
+  "dataset/majadito/openverse_0002_f70268.jpg"
+ ],
+ "grupo_19": [
+  "dataset/majadito/commons_0011_4c06b7.jpg",
+  "dataset/majadito/openverse_0000_39f3f8.jpg"
+ ],
+ "grupo_20": [
+  "dataset/majadito/openverse_0001_5abe6f.jpg",
+  "dataset/majadito/web_0033_388df4.jpg"
+ ],
+ "grupo_21": [
+  "dataset/majadito/web_0029_896548.jpg",
+  "dataset/majadito/web_0032_380229.jpg",
+  "dataset/majadito/web_0047_1a7bec.jpg",
+  "dataset/majadito/web_0050_17f79e.jpg"
+ ],
+ "grupo_22": [
+  "dataset/sajta/commons_0000_18266f.jpg",
+  "dataset/sajta/commons_0001_45f2bd.jpg"
+ ],
+ "grupo_23": [
+  "dataset/sajta/commons_0011_e8c802.jpg",
+  "dataset/sajta/commons_0015_d1253a.jpg",
+  "dataset/sajta/commons_0016_ee47be.jpg"
+ ],
+ "grupo_24": [
+  "dataset/anticucho/commons_0004_0601f4.jpg",
+  "dataset/anticucho/commons_0005_7088b9.jpg"
+ ],
+ "grupo_25": [
+  "dataset/anticucho/openverse_0002_225d55.jpg",
+  "dataset/anticucho/openverse_0011_706056.jpg",
+  "dataset/anticucho/openverse_0017_bf4d63.jpg"
+ ],
+ "grupo_26": [
+  "dataset/anticucho/openverse_0015_a043fa.jpg",
+  "dataset/anticucho/openverse_0020_d7f334.jpg",
+  "dataset/anticucho/openverse_0021_de4b05.jpg",
+  "dataset/anticucho/openverse_0022_eb66fb.jpg"
+ ],
+ "grupo_27": [
+  "dataset/charquekan/openverse_0000_5ea501.jpg",
+  "dataset/charquekan/web_0049_8cae35.jpg"
+ ],
+ "grupo_28": [
+  "dataset/papa_rellena/openverse_0004_4b17a0.jpg",
+  "dataset/papa_rellena/openverse_0011_a162d8.jpg"
+ ],
+ "grupo_29": [
+  "dataset/papa_rellena/openverse_0005_696529.jpg",
+  "dataset/papa_rellena/openverse_0006_6e29d7.jpg"
+ ],
+ "grupo_30": [
+  "dataset/pollo_broaster/openverse_0002_88753f.jpg",
+  "dataset/pollo_broaster/openverse_0005_b75ce5.jpg"
+ ],
+ "grupo_31": [
+  "dataset/ensalada/commons_0004_3fe54f.jpg",
+  "dataset/ensalada/openverse_0037_ecc58b.jpg"
+ ],
+ "grupo_32": [
+  "dataset/ensalada/openverse_0017_665d3d.jpg",
+  "dataset/ensalada/openverse_0034_e654c9.jpg",
+  "dataset/ensalada/openverse_0038_f19440.jpg"
+ ],
+ "grupo_33": [
+  "dataset/ensalada/openverse_0030_b94b55.jpg",
+  "dataset/ensalada/openverse_0035_e8ed43.jpg"
+ ]
+}

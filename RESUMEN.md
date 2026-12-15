@@ -10,7 +10,7 @@ reemplaza la orientación de un profesional de salud.
   historial en el dispositivo (sin contraseña ni sincronización en la nube).
 - Meta diaria editable por perfil y modos claro/oscuro con preferencia guardada.
 - Clasificación en el dispositivo con MobileNetV2 y TensorFlow Lite. El modelo
-  actual reconoce 7 de los 15 platos del catálogo y muestra sus tres opciones
+  actual reconoce 14 de los 15 platos del catálogo y muestra sus tres opciones
   más probables para que el usuario pueda corregir la selección.
 - Calorías y macronutrientes de una tabla fija por porción estándar. La cantidad
   elegida actualiza el total y el consejo nutricional.
@@ -31,6 +31,6 @@ Consulta [README.md](README.md) para los requisitos de Flutter, ejecutar la app,
 entrenar el modelo y conocer las limitaciones de cada plataforma.
 
 El dataset y los resultados del entrenamiento están en `dataset/` y `ml/`.
-Actualmente, el modelo tiene una precisión top-1 de 79,2 % en su conjunto de
-prueba de 48 imágenes; las cifras y las clases reconocidas pueden cambiar al
-entrenarlo de nuevo.
+Actualmente, el modelo reconoce 14 platos con una precisión de 80,8 % (top-1)
+y 92,9 % (top-3), medida con validación cruzada de 5 pliegues sobre 520 fotos;
+las cifras pueden cambiar al entrenarlo de nuevo con más fotos.

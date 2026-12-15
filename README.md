@@ -17,36 +17,32 @@ App móvil (Flutter + GetX) que reconoce platos bolivianos a partir de una foto,
 
 ## Estado del modelo
 
-Entrenado con [ml/entrenar_modelo.py](ml/entrenar_modelo.py) sobre 315 fotos revisadas a mano (división 70/15/15). Reconoce **7 de los 15 platos**: los que tienen al menos 25 fotos.
+Entrenado con [ml/entrenar_modelo.py](ml/entrenar_modelo.py) sobre **520 fotos revisadas a mano**: las del dataset original más 117 fotos con licencia libre obtenidas de [Openverse](https://openverse.org) (Flickr y Wikimedia), con autor y licencia en [dataset/creditos.csv](dataset/creditos.csv). Reconoce **14 de los 15 platos**. Falta la tucumana: solo tiene 2 fotos y no existen más con licencia libre (las búsquedas devuelven el loro *Amazona tucumana* y fotos de Tucumán, Argentina).
 
-| Plato | Fotos | Aciertos en prueba |
-|---|---|---|
-| Salteña | 85 | 13 / 13 |
-| Majadito | 58 | 7 / 9 |
-| Silpancho | 45 | 7 / 7 |
-| Charquekan | 42 | 3 / 6 |
-| Pique macho | 33 | 3 / 5 |
-| Anticucho | 27 | 3 / 4 |
-| Ensalada | 25 | 2 / 4 |
+**Precisión medida con validación cruzada de 5 pliegues: 80,8 % (top-1) y 92,9 % (top-3)** sobre las 520 fotos. Cada foto se evaluó con un modelo que no la vio al entrenar, y las fotos casi idénticas se mantuvieron juntas para no inflar la cifra.
 
-**Precisión con fotos que el modelo no vio al entrenar: 79,2 % (top-1) y 89,6 % (top-3)**, sobre 48 fotos de prueba. Con tan pocas fotos, la cifra por plato es solo orientativa. El detalle está en [ml/resultados/reporte_test.txt](ml/resultados/reporte_test.txt).
+Cuando el modelo tiene una confianza de 60 % o más, acierta el 97,7 % de las veces; eso ocurre en el 58 % de las fotos. Por debajo de ese umbral, la app pide confirmar el plato.
 
-**El modelo todavía no reconoce las 15 clases.** El conjunto actual tiene pocas fotos para ocho platos; para preparar un primer entrenamiento de 15 clases hacen falta, como mínimo, 25 fotos distintas por plato:
-
-| Plato | Fotos actuales | Faltan para llegar a 25 |
+| Plato | Fotos | Acierto (recall) |
 |---|---:|---:|
-| Tucumana | 2 | 23 |
-| Sopa de maní | 14 | 11 |
-| Chairo | 12 | 13 |
-| Fricasé | 14 | 11 |
-| Sajta | 13 | 12 |
-| Papa rellena | 12 | 13 |
-| Api con pastel | 2 | 23 |
-| Pollo broaster | 9 | 16 |
+| Salteña | 87 | 98 % |
+| Silpancho | 48 | 92 % |
+| Pollo broaster | 21 | 90 % |
+| Anticucho | 52 | 85 % |
+| Ensalada | 65 | 85 % |
+| Majadito | 61 | 84 % |
+| Charquekan | 45 | 80 % |
+| Api con pastel | 13 | 77 % |
+| Pique macho | 37 | 76 % |
+| Fricasé | 14 | 64 % |
+| Sopa de maní | 16 | 63 % |
+| Papa rellena | 28 | 50 % |
+| Chairo | 16 | 50 % |
+| Sajta | 17 | 41 % |
 
-El entrenamiento se detiene si falta una clase en vez de exportar silenciosamente un modelo parcial. Ve añadiendo fotos revisadas en `fotos_propias/<clase>/` o usa fuentes con licencia verificable. Veinticinco es un mínimo para empezar, no una garantía de buena precisión; más fotos variadas y un conjunto de prueba independiente mejoran la evaluación.
+El detalle y la matriz de confusión están en [ml/resultados/reporte_validacion_cruzada.txt](ml/resultados/reporte_validacion_cruzada.txt) y [ml/resultados/matriz_confusion.png](ml/resultados/matriz_confusion.png).
 
-Con los conteos actuales hacen falta **122 fotos adicionales** para llegar a ese mínimo. La [libreta para Colab](ml/NutriFoto_dataset_y_entrenamiento.ipynb) también está configurada para entrenar solo las 15 clases bolivianas y detenerse si falta alguna.
+**Lo que más mejora el modelo son más fotos** de los platos débiles (sajta, chairo, papa rellena, sopa de maní, fricasé) y de la tucumana. Unas 30 fotos propias por plato, desde arriba con distinta luz y fondo, en `fotos_propias/<clase>/`. Después: `python descargar_dataset.py` y `python ml/entrenar_modelo.py`. La tucumana entra sola al modelo cuando tenga 10 fotos o más.
 
 ## Requisitos
 
@@ -125,10 +121,12 @@ C:\Users\<usuario>\.venvs\nutrifoto-ml\Scripts\python -m pip install tensorflow
 C:\Users\<usuario>\.venvs\nutrifoto-ml\Scripts\python ml/entrenar_modelo.py
 ```
 
-- **Requisito de datos:** por defecto exige al menos 25 fotos por cada una de las 15 clases y no exporta modelos parciales.
-- **Modelo:** transfer learning con MobileNetV2 (ImageNet). Primero se entrena solo la capa final y después se ajustan las últimas capas. Se usan pesos por clase y aumento de datos.
+- **Clases:** entran los platos con al menos 10 fotos (`--minimo`); los demás se informan. La app lee `labels.txt`, así que funciona con cualquier subconjunto.
+- **Modelo:** MobileNetV2 (ImageNet) congelada como extractor de características y una capa final entrenada con 15 versiones aumentadas de cada foto (recortes, giros, espejo, luz y color), normalización L2, suavizado de etiquetas y pesos por clase. Con tan pocas fotos, ajustar toda la red sobreajustaba.
+- **Evaluación:** validación cruzada de 5 pliegues. Las fotos casi idénticas se agrupan (similitud ≥ 0,80) y nunca quedan repartidas entre entrenamiento y prueba. El script compara 3 configuraciones y exporta la mejor.
+- **Pesos de ImageNet:** se descargan de Keras; si no hay internet, se reutiliza la MobileNetV2 guardada en `ml/resultados/nutrifoto_mobilenet.keras`.
 - **Salida en `assets/model/`:** `nutrifoto_mobilenet.tflite` (2,6 MB, cuantización dinámica), `labels.txt` (clases en el orden de salida) y `modelo_info.json`.
-- **Salida en `ml/resultados/`:** reporte de prueba, matriz de confusión, historial y la división de fotos usada.
+- **Salida en `ml/resultados/`:** reporte de validación cruzada, matriz de confusión (PNG), grupos de fotos casi idénticas y el modelo Keras.
 - **Entrada del modelo:** float32 `[1, 224, 224, 3]` con píxeles RGB 0-255; el modelo normaliza por dentro.
 - **Notebook para Colab con GPU:** [ml/NutriFoto_dataset_y_entrenamiento.ipynb](ml/NutriFoto_dataset_y_entrenamiento.ipynb).
 
@@ -153,7 +151,7 @@ esquema.sql                 esquema de la base de datos
 
 ## Limitaciones
 
-- El modelo actual reconoce 7 de los 15 platos; el nuevo entrenamiento requiere completar las fotos indicadas arriba.
+- El modelo reconoce 14 de los 15 platos; la tucumana necesita fotos propias. Sajta, chairo y papa rellena todavía se confunden seguido por tener pocas fotos.
 - Las calorías de [seed_platos.dart](lib/helpers_db/seed_platos.dart) son referenciales: hay que validarlas con la Tabla Boliviana de Composición de Alimentos o con un nutricionista.
 - Varias fotos de *salteña* son empanadas argentinas parecidas; con fotos propias el modelo será más fiel a los platos bolivianos.
 
