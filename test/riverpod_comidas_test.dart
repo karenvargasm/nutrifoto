@@ -41,7 +41,8 @@ void main() {
 
   tearDown(() async => db.close());
 
-  List<Override> repositorios() => [
+  // Repositorios apuntando a la base en memoria (tipo inferido: List<Override>).
+  repositorios() => [
         usuarioRepositoryProvider
             .overrideWithValue(UsuarioRepository(database: db)),
         platoRepositoryProvider.overrideWithValue(PlatoRepository(database: db)),
@@ -76,8 +77,8 @@ void main() {
     final silpancho = (await platos.porClave('silpancho'))!;
 
     // Las listas se mantienen escuchadas, como en la app.
-    c.listen(comidasHoyProvider, (_, _) {});
-    c.listen(semanaProvider, (_, _) {});
+    c.listen(comidasHoyProvider, (anterior, actual) {});
+    c.listen(semanaProvider, (anterior, actual) {});
     expect(await c.read(comidasHoyProvider.future), isEmpty);
 
     // 1) Guardar después de la foto: aparece en Inicio y en Semana.
@@ -98,7 +99,7 @@ void main() {
     expect((await c.read(semanaProvider.future))!.registros, hasLength(1));
 
     // 2) Ver los resultados (la pantalla de detalle escucha este provider).
-    c.listen(detalleComidaProvider(id), (_, _) {});
+    c.listen(detalleComidaProvider(id), (anterior, actual) {});
     final detalle = (await c.read(detalleComidaProvider(id).future))!;
     expect(detalle.plato.id, saltena.id);
 
@@ -142,7 +143,7 @@ void main() {
             kcalTotal: chairo.kcal,
           ),
         );
-    c.listen(detalleComidaProvider(id), (_, _) {});
+    c.listen(detalleComidaProvider(id), (anterior, actual) {});
     final d = (await c.read(detalleComidaProvider(id).future))!;
     await c.read(registrosControllerProvider).editar(
         registro: d.registro, plato: chairo, porciones: 0.5, tipoComida: 'cena');
